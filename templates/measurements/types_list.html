@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Antropometrik o'lchov turlari va Asboblar" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "O'lchov protokollari va asboblar" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "O'lchov turlari, Toleranslar va Kalibratsiyalangan asboblar" %}</h3>
+    </div>
+</div>
+
+<!-- Tabs: Measurement Types vs Instruments -->
+<ul class="nav nav-pills mb-4" id="qcTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active rounded-pill px-4" id="types-tab" data-bs-toggle="pill" data-bs-target="#types-pane" type="button" role="tab">
+            <i class="bi bi-rulers me-1"></i> {% trans "O'lchov turlari (18 ta standart)" %}
+        </button>
+    </li>
+    <li class="nav-item ms-2" role="presentation">
+        <button class="nav-link rounded-pill px-4" id="inst-tab" data-bs-toggle="pill" data-bs-target="#inst-pane" type="button" role="tab">
+            <i class="bi bi-tools me-1"></i> {% trans "Asboblar va kalibratsiya" %} ({{ instruments.count }})
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="qcTabsContent">
+    <!-- Tab 1: Measurement Types -->
+    <div class="tab-pane fade show active" id="types-pane" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-scientific align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">{% trans "Tartib" %}</th>
+                            <th>{% trans "Parametr nomi" %}</th>
+                            <th>{% trans "Texnik kodi" %}</th>
+                            <th>{% trans "Kategoriya" %}</th>
+                            <th>{% trans "Birlik" %}</th>
+                            <th>{% trans "Aniqlik" %}</th>
+                            <th>{% trans "QC Maksimal farq (Tolerans)" %}</th>
+                            <th class="pe-4">{% trans "Biologik ehtimolli oraliq" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in types %}
+                            <tr>
+                                <td class="ps-4 text-muted">{{ t.display_order }}</td>
+                                <td>
+                                    <div class="fw-bold text-dark">{{ t.name_uz }}</div>
+                                    <div class="text-muted small">{{ t.name_en }} / {{ t.name_ru }}</div>
+                                </td>
+                                <td><span class="badge bg-light text-primary border font-monospace">{{ t.code }}</span></td>
+                                <td>
+                                    <span class="badge bg-secondary-subtle text-secondary">{{ t.get_category_display }}</span>
+                                </td>
+                                <td><span class="badge bg-light text-dark border font-monospace">{{ t.unit }}</span></td>
+                                <td>{{ t.precision_digits }} {% trans "kasr belgisi" %}</td>
+                                <td>
+                                    <span class="badge qc-badge-valid">&plusmn;{{ t.tolerance_limit }} {{ t.unit }}</span>
+                                </td>
+                                <td class="pe-4">
+                                    {% if t.min_plausible_value and t.max_plausible_value %}
+                                        <span class="text-muted small font-monospace">[{{ t.min_plausible_value }} &mdash; {{ t.max_plausible_value }} {{ t.unit }}]</span>
+                                    {% else %}
+                                        <span class="text-muted small">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Instruments -->
+    <div class="tab-pane fade" id="inst-pane" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover table-scientific align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">{% trans "Asbob nomi" %}</th>
+                            <th>{% trans "Asbob turi" %}</th>
+                            <th>{% trans "Seriya raqami" %}</th>
+                            <th>{% trans "Oxirgi kalibratsiya" %}</th>
+                            <th>{% trans "Navbatdagi kalibratsiya" %}</th>
+                            <th class="pe-4">{% trans "Holati" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inst in instruments %}
+                            <tr>
+                                <td class="ps-4 fw-bold text-dark">{{ inst.name }}</td>
+                                <td>{{ inst.instrument_type }}</td>
+                                <td><span class="badge bg-light text-dark border font-monospace">{{ inst.serial_number }}</span></td>
+                                <td>{{ inst.calibration_date|date:"Y-m-d"|default:"-" }}</td>
+                                <td>{{ inst.calibration_due_date|date:"Y-m-d"|default:"-" }}</td>
+                                <td class="pe-4">
+                                    <span class="badge qc-badge-valid"><i class="bi bi-patch-check-fill me-1"></i>{% trans "Sertifikatlangan" %}</span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

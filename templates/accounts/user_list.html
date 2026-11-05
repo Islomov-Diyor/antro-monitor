@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Foydalanuvchilar va rollar" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Foydalanuvchilar" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "Foydalanuvchilar va 5 darajali RBAC rollar" %}</h3>
+    </div>
+    <div>
+        <a href="{% url 'accounts:user_create' %}" class="btn btn-primary rounded-pill px-3 shadow-sm">
+            <i class="bi bi-person-plus-fill me-1"></i> {% trans "Yangi foydalanuvchi" %}
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+    <div class="table-responsive">
+        <table class="table table-hover table-scientific align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">{% trans "Login" %}</th>
+                    <th>{% trans "Ism-familiya" %}</th>
+                    <th>{% trans "Tizimdagi roli" %}</th>
+                    <th>{% trans "Biriktirilgan hudud" %}</th>
+                    <th>{% trans "Tashkilot" %}</th>
+                    <th>{% trans "Holati" %}</th>
+                    <th class="pe-4 text-end">{% trans "Amallar" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                    <tr>
+                        <td class="ps-4 fw-bold font-monospace text-primary">{{ u.username }}</td>
+                        <td>{{ u.get_full_name|default:"-" }}</td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary border">
+                                {{ u.get_role_display }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if u.assigned_region %}
+                                <span class="badge bg-light text-dark border"><i class="bi bi-geo-alt"></i> {{ u.assigned_region.name_uz }}</span>
+                            {% else %}
+                                <span class="text-muted small">{% trans "Barcha hududlar" %}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-muted small">{{ u.institution|default:"-" }}</td>
+                        <td>
+                            {% if u.is_active %}
+                                <span class="badge bg-success-subtle text-success">{% trans "Faol" %}</span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger">{% trans "Nofaol" %}</span>
+                            {% endif %}
+                        </td>
+                        <td class="pe-4 text-end">
+                            <a href="{% url 'accounts:user_edit' u.pk %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

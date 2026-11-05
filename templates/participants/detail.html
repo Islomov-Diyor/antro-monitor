@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{{ participant.study_code }} | {% trans "Ishtirokchi kartasi" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1 small">
+            <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'participants:list' %}">{% trans "O'quvchilar" %}</a></li>
+            <li class="breadcrumb-item active font-monospace">{{ participant.study_code }}</li>
+        </ol>
+    </nav>
+    <div class="d-flex gap-2">
+        <a href="{% url 'participants:visit_create' participant.pk %}" class="btn btn-success rounded-pill px-3 shadow-sm">
+            <i class="bi bi-calendar-plus me-1"></i> {% trans "Yangi tashrif qo'shish" %}
+        </a>
+        <a href="{% url 'participants:edit' participant.pk %}" class="btn btn-outline-secondary rounded-pill px-3">
+            <i class="bi bi-pencil me-1"></i> {% trans "Tahrirlash" %}
+        </a>
+    </div>
+</div>
+
+<!-- Participant Header Card -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+    <div class="card-body p-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="fs-1 text-primary">
+                        {% if participant.sex == 'M' %}
+                            <i class="bi bi-person-standing text-primary"></i>
+                        {% else %}
+                            <i class="bi bi-person-standing text-danger"></i>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h3 class="fw-bold mb-0 font-monospace text-dark">{{ participant.study_code }}</h3>
+                            {% if participant.sex == 'M' %}
+                                <span class="badge bg-primary-subtle text-primary border">{% trans "O'g'il bola (Male)" %}</span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger border">{% trans "Qiz bola (Female)" %}</span>
+                            {% endif %}
+                            {% if participant.consent_status == 'CONFIRMED' %}
+                                <span class="badge qc-badge-valid"><i class="bi bi-shield-check"></i> {% trans "Rozilik tasdiqlangan" %}</span>
+                            {% else %}
+                                <span class="badge qc-badge-warning"><i class="bi bi-exclamation-triangle"></i> {% trans "Rozilik kutilmoqda" %}</span>
+                            {% endif %}
+                        </div>
+                        <div class="text-muted small mt-1">
+                            <i class="bi bi-calendar-date"></i> {% trans "Tug'ilgan sana:" %} <strong>{{ participant.birth_date|date:"Y-m-d" }}</strong> | 
+                            <i class="bi bi-geo-alt"></i> {{ participant.school.district.region.name_uz }}, {{ participant.school.district.name_uz }} | 
+                            <i class="bi bi-building"></i> {{ participant.school.name }} ({{ participant.school.get_residence_type_display }})
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <span class="badge bg-light text-secondary border px-3 py-2 text-uppercase" style="letter-spacing: 0.05em;">
+                    {% trans "Tadqiqot:" %} {{ participant.get_study_type_display }}
+                </span>
+            </div>
+        </div>
+
+        {% if user.is_super_admin and participant.identity %}
+            <!-- Super Admin Restricted PII Box -->
+            <div class="alert alert-warning border border-warning mt-3 mb-0 py-2 px-3 small rounded-3">
+                <i class="bi bi-shield-lock-fill me-1"></i>
+                <strong>{% trans "PII (Super Admin uchun maxsus):" %}</strong>
+                {% trans "Ismi-sharifi:" %} <strong>{{ participant.identity.first_name }} {{ participant.identity.last_name }}</strong> | 
+                {% trans "Ota-ona telefoni:" %} <strong>{{ participant.identity.contact_phone|default:"Kiritilmagan" }}</strong>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Visit History & Measurements Table -->
+<div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+    <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-clipboard2-pulse-fill text-primary me-2"></i>{% trans "Tadqiqot tashriflari va hisoblangan ko'rsatkichlar" %}
+        </h5>
+        <span class="badge bg-primary-subtle text-primary border">{% trans "Jami tashriflar:" %} {{ visits.count }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover table-scientific align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">{% trans "Tashrif #" %}</th>
+                    <th>{% trans "Sana" %}</th>
+                    <th>{% trans "Yosh (oyda)" %}</th>
+                    <th>{% trans "Bo'y (cm)" %}</th>
+                    <th>{% trans "Vazn (kg)" %}</th>
+                    <th>{% trans "TVI (BMI)" %}</th>
+                    <th>{% trans "Bo'y Z-score (WHO)" %}</th>
+                    <th>{% trans "TVI Z-score (WHO)" %}</th>
+                    <th>{% trans "Bel/Bo'y (WHtR)" %}</th>
+                    <th class="text-end pe-4">{% trans "Amallar" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in visits %}
+                    <tr>
+                        <td class="ps-4 fw-bold">#{{ v.visit_number }}</td>
+                        <td>{{ v.visit_date|date:"Y-m-d" }}</td>
+                        <td>{{ v.age_months_exact }}</td>
+                        <td>
+                            {% for r in v.calculated_results.all %}
+                                {% if r.indicator_code == 'HEIGHT_FOR_AGE_Z' %}{{ r.value }} cm{% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for r in v.calculated_results.all %}
+                                {% if r.indicator_code == 'WEIGHT' %}{{ r.value }} kg{% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for r in v.calculated_results.all %}
+                                {% if r.indicator_code == 'BMI' %}
+                                    <span class="fw-semibold">{{ r.value }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for r in v.calculated_results.all %}
+                                {% if r.indicator_code == 'HEIGHT_FOR_AGE_Z' %}
+                                    <span class="badge bg-light text-dark border font-monospace">Z={{ r.z_score }}</span>
+                                    <span class="small d-block text-muted">{{ r.classification }} ({{ r.percentile }}%)</span>
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for r in v.calculated_results.all %}
+                                {% if r.indicator_code == 'BMI_FOR_AGE_Z' %}
+                                    <span class="badge bg-light text-dark border font-monospace">Z={{ r.z_score }}</span>
+                                    <span class="small d-block text-muted">{{ r.classification }} ({{ r.percentile }}%)</span>
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for r in v.calculated_results.all %}
+                                {% if r.indicator_code == 'WAIST_HEIGHT_RATIO' %}
+                                    <span>{{ r.value }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'measurements:entry' v.pk %}" class="btn btn-outline-primary" title="{% trans "O'lchov kiritish/tahrirlash" %}">
+                                    <i class="bi bi-rulers me-1"></i>{% trans "O'lchovlar" %}
+                                </a>
+                                <a href="{% url 'calculations:recalculate_visit' v.pk %}" class="btn btn-outline-secondary" title="{% trans "Qayta hisoblash" %}">
+                                    <i class="bi bi-arrow-repeat"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center py-4 text-muted">
+                            {% trans "Ushbu ishtirokchi uchun hali birorta tashrif qayd etilmagan." %}
+                            <div class="mt-2">
+                                <a href="{% url 'participants:visit_create' participant.pk %}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-plus"></i> {% trans "Birinchi tashrifni kiritish" %}
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Interactive Growth Charts with WHO 2007 Percentiles -->
+<div class="row g-4 mb-5">
+    <!-- Chart 1: Standing Height with WHO Percentiles -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white py-3 px-4">
+                <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-graph-up text-primary"></i>
+                    <span>{% trans "Bo'y uzunligi o'sish traektoriyasi (WHO 2007)" %}</span>
+                </h6>
+                <span class="text-muted small">{% trans "P3, P15, P50 (Mediana), P85, P97 persentillar bilan" %}</span>
+            </div>
+            <div class="card-body p-3">
+                <div style="height: 320px;">
+                    <canvas id="heightGrowthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 2: BMI with WHO Percentiles -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white py-3 px-4">
+                <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-graph-up text-success"></i>
+                    <span>{% trans "TVI (BMI) dinamikasi (WHO 2007)" %}</span>
+                </h6>
+                <span class="text-muted small">{% trans "P3, P15, P50 (Mediana), P85, P97 persentillar bilan" %}</span>
+            </div>
+            <div class="card-body p-3">
+                <div style="height: 320px;">
+                    <canvas id="bmiGrowthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const visits = {{ visit_points_json|safe }};
+    const hfaCurves = {{ hfa_curves_json|safe }};
+    const bmiCurves = {{ bmi_curves_json|safe }};
+
+    function renderGrowthCurve(canvasId, title, yUnit, curvesData, visitField) {
+        const ctx = document.getElementById(canvasId).getContext('2d');
+        
+        const labels = curvesData.map(d => `${d.age_years}y (${d.age_months}m)`);
+        
+        // Background percentile datasets
+        const datasets = [
+            {
+                label: 'P97 (Z=+1.88)',
+                data: curvesData.map(d => d.p97),
+                borderColor: '#DC2626',
+                borderDash: [5, 5],
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.2
+            },
+            {
+                label: 'P85 (Z=+1.04)',
+                data: curvesData.map(d => d.p85),
+                borderColor: '#F59E0B',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.2
+            },
+            {
+                label: 'P50 (Mediana, Z=0)',
+                data: curvesData.map(d => d.p50),
+                borderColor: '#10B981',
+                borderWidth: 2.5,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.2
+            },
+            {
+                label: 'P15 (Z=-1.04)',
+                data: curvesData.map(d => d.p15),
+                borderColor: '#F59E0B',
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.2
+            },
+            {
+                label: 'P3 (Z=-1.88)',
+                data: curvesData.map(d => d.p3),
+                borderColor: '#DC2626',
+                borderDash: [5, 5],
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false,
+                tension: 0.2
+            }
+        ];
+
+        // Participant's actual visit points plotted as a scatter/line dataset
+        if (visits.length > 0) {
+            const actualPoints = visits.filter(v => v[visitField] !== null).map(v => {
+                // Find closest age in curve labels
+                const roundedMonths = Math.round(v.age_months);
+                const curveIndex = curvesData.findIndex(c => c.age_months === roundedMonths);
+                return {
+                    x: curveIndex >= 0 ? labels[curveIndex] : `${(v.age_months/12).toFixed(1)}y (${roundedMonths}m)`,
+                    y: v[visitField]
+                };
+            });
+
+            datasets.push({
+                label: "{% trans "Ishtirokchi ko'rsatkichlari" %}",
+                data: actualPoints,
+                borderColor: '#2563EB',
+                backgroundColor: '#1E3A8A',
+                borderWidth: 3,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                pointBackgroundColor: '#2563EB',
+                showLine: true,
+                tension: 0.1
+            });
+        }
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 12, font: { size: 10 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(c) {
+                                return `${c.dataset.label}: ${c.parsed.y} ${yUnit}`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: "{% trans "Yosh (yillar va oylarda)" %}" },
+                        ticks: { maxTicksLimit: 12 }
+                    },
+                    y: {
+                        title: { display: true, text: `${title} (${yUnit})` }
+                    }
+                }
+            }
+        });
+    }
+
+    if (hfaCurves.length > 0) {
+        renderGrowthCurve('heightGrowthChart', "{% trans "Bo'y uzunligi" %}", 'cm', hfaCurves, 'height');
+    }
+    if (bmiCurves.length > 0) {
+        renderGrowthCurve('bmiGrowthChart', "{% trans "Tana vazni indeksi (BMI)" %}", 'kg/m²', bmiCurves, 'bmi');
+    }
+});
+</script>
+{% endblock %}

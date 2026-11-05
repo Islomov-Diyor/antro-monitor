@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "O'quvchilar bazasi" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "O'quvchilar bazasi" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "Tadqiqot ishtirokchilari (O'quvchilar)" %}</h3>
+    </div>
+    <div>
+        <a href="{% url 'participants:create' %}" class="btn btn-primary rounded-pill px-3 shadow-sm">
+            <i class="bi bi-person-plus-fill me-1"></i> {% trans "Yangi ishtirokchi" %}
+        </a>
+    </div>
+</div>
+
+<!-- Filters Bar -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-3">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="q" value="{{ q }}" class="form-control border-start-0" placeholder="{% trans "ID (masalan: AM-000001)..." %}">
+                </div>
+            </div>
+            <div class="col-md-2">
+                <select name="region" class="form-select">
+                    <option value="">-- {% trans "Barcha hududlar" %} --</option>
+                    {% for r in regions %}
+                        <option value="{{ r.id }}" {% if selected_region == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name_uz }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="sex" class="form-select">
+                    <option value="">-- {% trans "Jinsi" %} --</option>
+                    <option value="M" {% if selected_sex == 'M' %}selected{% endif %}>{% trans "O'g'il bola" %}</option>
+                    <option value="F" {% if selected_sex == 'F' %}selected{% endif %}>{% trans "Qiz bola" %}</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="consent" class="form-select">
+                    <option value="">-- {% trans "Rozilik holati" %} --</option>
+                    <option value="CONFIRMED" {% if selected_consent == 'CONFIRMED' %}selected{% endif %}>{% trans "Tasdiqlangan" %}</option>
+                    <option value="PENDING" {% if selected_consent == 'PENDING' %}selected{% endif %}>{% trans "Kutilmoqda" %}</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="study_type" class="form-select">
+                    <option value="">-- {% trans "Tadqiqot shakli" %} --</option>
+                    <option value="CROSS_SECTIONAL" {% if selected_study_type == 'CROSS_SECTIONAL' %}selected{% endif %}>{% trans "Kesimli" %}</option>
+                    <option value="LONGITUDINAL" {% if selected_study_type == 'LONGITUDINAL' %}selected{% endif %}>{% trans "Dinamik" %}</option>
+                    <option value="BOTH" {% if selected_study_type == 'BOTH' %}selected{% endif %}>{% trans "Aralash" %}</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-flex gap-1">
+                <button type="submit" class="btn btn-secondary w-100" title="{% trans "Saralash" %}">
+                    <i class="bi bi-funnel"></i>
+                </button>
+                <a href="{% url 'participants:list' %}" class="btn btn-outline-secondary" title="{% trans "Tozalash" %}">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Participants Table -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover table-scientific align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">{% trans "Tadqiqot kodi" %}</th>
+                    <th>{% trans "Jinsi" %}</th>
+                    <th>{% trans "Tug'ilgan sana / Yosh" %}</th>
+                    <th>{% trans "Hudud / Tuman" %}</th>
+                    <th>{% trans "Maktab" %}</th>
+                    <th>{% trans "Tashriflar" %}</th>
+                    <th>{% trans "Rozilik holati" %}</th>
+                    <th class="text-end pe-4">{% trans "Amallar" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in participants %}
+                    <tr>
+                        <td class="ps-4">
+                            <a href="{% url 'participants:detail' p.pk %}" class="fw-bold text-primary text-decoration-none font-monospace">
+                                {{ p.study_code }}
+                            </a>
+                        </td>
+                        <td>
+                            {% if p.sex == 'M' %}
+                                <span class="badge bg-primary-subtle text-primary border"><i class="bi bi-gender-male"></i> {% trans "O'g'il" %}</span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger border"><i class="bi bi-gender-female"></i> {% trans "Qiz" %}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="fw-medium">{{ p.birth_date|date:"Y-m-d" }}</div>
+                            <div class="text-muted small">~{{ p.get_age_years_at_today|default:"" }} {% trans "yosh" %}</div>
+                        </td>
+                        <td>
+                            <div class="fw-medium text-dark">{{ p.school.district.region.name_uz }}</div>
+                            <div class="text-muted small">{{ p.school.district.name_uz }}</div>
+                        </td>
+                        <td>
+                            <div class="text-truncate" style="max-width: 220px;" title="{{ p.school.name }}">{{ p.school.name }}</div>
+                            <span class="badge bg-light text-muted border" style="font-size: 0.7rem;">
+                                {{ p.school.get_residence_type_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-dark-subtle text-dark border">
+                                <i class="bi bi-calendar-event me-1"></i>{{ p.visits.count }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if p.consent_status == 'CONFIRMED' %}
+                                <span class="badge qc-badge-valid"><i class="bi bi-check-circle me-1"></i>{% trans "Tasdiqlangan" %}</span>
+                            {% else %}
+                                <span class="badge qc-badge-warning"><i class="bi bi-hourglass-split me-1"></i>{% trans "Kutilmoqda" %}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'participants:detail' p.pk %}" class="btn btn-outline-primary" title="{% trans "Ko'rish" %}">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{% url 'participants:visit_create' p.pk %}" class="btn btn-outline-success" title="{% trans "Tashrif qo'shish" %}">
+                                    <i class="bi bi-plus-circle"></i>
+                                </a>
+                                <a href="{% url 'participants:edit' p.pk %}" class="btn btn-outline-secondary" title="{% trans "Tahrirlash" %}">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                            {% trans "Hozircha birorta ishtirokchi topilmadi." %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if is_paginated %}
+        <div class="card-footer bg-white py-3 d-flex justify-content-between align-items-center">
+            <div class="text-muted small">
+                {% trans "Jami" %} {{ paginator.count }} {% trans "ta ishtirokchidan" %} {{ page_obj.start_index }}-{{ page_obj.end_index }}
+            </div>
+            <ul class="pagination pagination-sm mb-0">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo;</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ paginator.num_pages }}</span></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">&raquo;</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

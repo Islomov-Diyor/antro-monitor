@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Boshqaruv paneli" %}{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+            <span class="text-primary">SOMATOMETRIC CALCULATION</span>
+        </h2>
+        <p class="text-muted mb-0">
+            {% trans "O'zbekiston maktab o'quvchilari (7–17 yosh) antropometrik baholash, monitoringi va milliy me'yoriy egri chiziqlarini ishlab chiqish ilmiy platformasi" %}
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{% url 'participants:create' %}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i>{% trans "Yangi o'quvchi qo'shish" %}
+        </a>
+    </div>
+</div>
+
+<!-- Scientific Disclaimer Notice -->
+<div class="scientific-notice mb-4 d-flex align-items-center gap-3">
+    <i class="bi bi-info-circle-fill fs-4 text-primary"></i>
+    <div>
+        <strong>{% trans "Ilmiy metodologiya eslatmasi:" %}</strong>
+        {% trans "Barcha hisob-kitoblar va Z-score qiymatlari Jahon Sog'liqni Saqlash Tashkiloti (WHO 2007) LMS metodologiyasiga to'liq mos keladi. Natijalar antropometrik ilmiy baholash hisoblanadi va klinik-tibbiy tashxis o'rnini bosmaydi." %}
+    </div>
+</div>
+
+<!-- Top Summary KPIs & Age-Group Chart -->
+<div class="row g-3 mb-4">
+    <!-- KPI 1 -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-medium text-uppercase">{% trans "Jami o'quvchilar" %}</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">{{ total_participants }}</div>
+                    <div class="small text-success mt-1"><i class="bi bi-check-circle-fill"></i> {% trans "Anonymized IDs" %}</div>
+                </div>
+                <div class="kpi-icon-box bg-primary-subtle text-primary">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI 2 -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-medium text-uppercase">{% trans "Qamrab olingan hududlar" %}</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">{{ total_regions }}</div>
+                    <div class="small text-muted mt-1"><i class="bi bi-geo-alt"></i> {% trans "Viloyatlar & Shaharlar" %}</div>
+                </div>
+                <div class="kpi-icon-box bg-success-subtle text-success">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI 3 -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-medium text-uppercase">{% trans "Tashriflar soni" %}</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">{{ total_visits }}</div>
+                    <div class="small text-primary mt-1"><i class="bi bi-arrow-repeat"></i> {% trans "Monitoring ko'riklari" %}</div>
+                </div>
+                <div class="kpi-icon-box bg-warning-subtle text-warning">
+                    <i class="bi bi-clipboard2-pulse-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI 4 -->
+    <div class="col-sm-6 col-xl-3">
+        <div class="card kpi-card p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-medium text-uppercase">{% trans "Tadqiqotchilar" %}</div>
+                    <div class="fs-2 fw-bold text-dark mt-1">{{ active_researchers }}</div>
+                    <div class="small text-info mt-1"><i class="bi bi-shield-check"></i> {% trans "5 ta RBAC roli" %}</div>
+                </div>
+                <div class="kpi-icon-box bg-info-subtle text-info">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Age-Group Distribution Visual -->
+<div class="card border-0 shadow-sm rounded-4 mb-5">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-bar-chart-fill text-primary me-2"></i>{% trans "7–17 yosh guruhlari bo'yicha jinsiy taqsimot" %}
+                </h5>
+                <span class="text-muted small">{% trans "Ilmiy kohortaning yosh va jins bo'yicha proporsional tahlili" %}</span>
+            </div>
+            <div>
+                <span class="badge bg-primary-subtle text-primary me-1"><i class="bi bi-gender-male"></i> {% trans "O'g'il bolalar" %}</span>
+                <span class="badge bg-danger-subtle text-danger"><i class="bi bi-gender-female"></i> {% trans "Qiz bolalar" %}</span>
+            </div>
+        </div>
+        <div style="height: 190px;">
+            <canvas id="ageDistributionChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- 12-MODULE SPEECH-BUBBLE GRID (4x3) -->
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+        <i class="bi bi-grid-3x3-gap-fill text-primary"></i>
+        <span>{% trans "Tadqiqot modullari (12 ta yo'nalish)" %}</span>
+    </h4>
+    <span class="text-muted small">{% trans "Har bir modul o'z ilmiy vazifasiga ega" %}</span>
+</div>
+
+<div class="row g-4 mb-5">
+    {% for card in MODULE_CARDS %}
+        <div class="col-12 col-md-6 col-xl-3">
+            <a href="{% url card.url_name %}" class="speech-bubble-card" style="border-color: {{ card.border_color }};">
+                <div>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="module-badge-id" style="background-color: {{ card.border_color }}; color: #FFFFFF;">
+                            {{ card.id }}
+                        </span>
+                        <div class="kpi-icon-box" style="background-color: {{ card.bg_light }}; color: {{ card.border_color }};">
+                            <i class="bi {{ card.icon }}"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-1 text-dark">{{ card.title }}</h5>
+                    <div class="text-uppercase text-muted" style="font-size: 0.72rem; letter-spacing: 0.05em; font-weight: 600;">
+                        {{ card.en_title }}
+                    </div>
+                    <p class="text-secondary small mt-2 mb-0" style="line-height: 1.4;">
+                        {{ card.desc }}
+                    </p>
+                </div>
+                <div class="mt-4 pt-2 border-top d-flex align-items-center justify-content-between text-muted small">
+                    <span class="fw-semibold" style="color: {{ card.border_color }};">
+                        {% trans "Modulga o'tish" %} <i class="bi bi-arrow-right"></i>
+                    </span>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const ctx = document.getElementById('ageDistributionChart').getContext('2d');
+    const labels = {{ chart_labels_json|safe }};
+    const boysData = {{ chart_boys_json|safe }};
+    const girlsData = {{ chart_girls_json|safe }};
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "{% trans "O'g'il bolalar" %}",
+                    data: boysData,
+                    backgroundColor: 'rgba(37, 99, 235, 0.85)',
+                    borderColor: '#2563EB',
+                    borderWidth: 1,
+                    borderRadius: 6
+                },
+                {
+                    label: "{% trans "Qiz bolalar" %}",
+                    data: girlsData,
+                    backgroundColor: 'rgba(236, 72, 153, 0.85)',
+                    borderColor: '#EC4899',
+                    borderWidth: 1,
+                    borderRadius: 6
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                        boxWidth: 12,
+                        font: { size: 12 }
+                    }
+                },
+                tooltip: {
+                    padding: 10,
+                    cornerRadius: 8
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 },
+                    grid: { color: 'rgba(226, 232, 240, 0.6)' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

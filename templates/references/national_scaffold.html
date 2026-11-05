@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Milliy me'yorlar skaffoldi" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'references:who_list' %}">{% trans "Me'yorlar" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Milliy me'yorlar" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "O'zbekiston Milliy Me'yoriy Egri Chiziqlari (Skaffold)" %}</h3>
+    </div>
+    <div>
+        <span class="badge bg-warning text-dark px-3 py-2 border border-warning">
+            <i class="bi bi-cone-striped me-1"></i> {% trans "Ilmiy skaffold bosqichi" %}
+        </span>
+    </div>
+</div>
+
+<!-- MANDATORY SCIENTIFIC WARNING BANNER -->
+<div class="alert alert-warning border border-warning shadow-sm rounded-4 p-4 mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <i class="bi bi-exclamation-triangle-fill fs-2 text-warning"></i>
+        <div>
+            <h5 class="fw-bold text-dark mb-1">
+                {% trans "DIQQAT: Yetarli statistik tanlanma talab etiladi; Dastlabki me'yoriy model" %}
+            </h5>
+            <p class="mb-0 text-dark small" style="line-height: 1.5;">
+                {% trans "Milliy me'yoriy egri chiziqlarni (LMS / GAMLSS) tasdiqlash uchun har bir yosh-jins guruhida kamida 200–300 nafardan kam bo'lmagan reprezentativ tanlanma to'planishi lozim. Hozirgi bosqichda tizim faqat me'yorlarni hisoblash moduli va R/GAMLSS integratsiyasi uchun tayyor interfeys (scaffold) sifatida xizmat qiladi. Soxta egri chiziqlar chizilmaydi; WHO va Milliy natijalar har doim alohida hisoblanadi va ko'rsatiladi." %}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Modeling Parameters Panel -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom">
+        <h5 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-sliders text-primary me-2"></i>{% trans "Milliy model parametrlari konfiguratsiyasi" %}
+        </h5>
+    </div>
+    <div class="card-body p-4">
+        <form class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted">{% trans "Ko'rsatkich:" %}</label>
+                <select class="form-select form-select-sm" disabled>
+                    <option selected>{% trans "Bo'y uzunligi (Height-for-age)" %}</option>
+                    <option>{% trans "Tana vazni indeksi (BMI-for-age)" %}</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted">{% trans "Jinsi:" %}</label>
+                <select class="form-select form-select-sm" disabled>
+                    <option selected>{% trans "O'g'il bolalar (Boys)" %}</option>
+                    <option>{% trans "Qiz bolalar (Girls)" %}</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted">{% trans "Statistik model:" %}</label>
+                <select class="form-select form-select-sm" disabled>
+                    <option selected>LMS (Cole & Green)</option>
+                    <option>GAMLSS (Rigby & Stasinopoulos)</option>
+                    <option>Quantile Regression</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted">{% trans "Persentil darajalari:" %}</label>
+                <input type="text" class="form-control form-control-sm" value="3, 5, 10, 25, 50, 75, 90, 95, 97" readonly>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Comparison Area Scaffold (WHO vs National) -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-bezier2 text-primary me-2"></i>{% trans "JSST (WHO 2007) va O'zbekiston Milliy Me'yorlarini Taqqoslash Hududi" %}
+        </h5>
+        <span class="badge bg-secondary-subtle text-secondary">{% trans "R/GAMLSS Engine Plug-in Interface" %}</span>
+    </div>
+    <div class="card-body p-5 text-center text-muted">
+        <div class="py-4">
+            <i class="bi bi-graph-up-arrow fs-1 text-primary d-block mb-3"></i>
+            <h5 class="fw-bold text-dark">{% trans "Milliy egri chiziqlar integratsiyasi interfeysi" %}</h5>
+            <p class="small text-muted col-md-8 mx-auto">
+                {% trans "Ilmiy tadqiqot ma'lumotlar bazasi to'liq shakllantirilgach, ushbu modulga R (gamlss paketi) yoki Python (statsmodels) orqali hisoblangan L, M, S smoothing parametrlari ulanadi va JSST egri chiziqlari bilan parallel ravishda vizual taqqoslanadi." %}
+            </p>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-4" disabled>
+                <i class="bi bi-arrow-repeat me-1"></i> {% trans "Milliy modelni qayta hisoblash (Kutilmoqda)" %}
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

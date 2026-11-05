@@ -1,0 +1,62 @@
+{
+  "_comment": "WHO AnthroPlus & WHO 2007 Growth Reference Test Vectors. Researchers can paste known reference outputs from WHO AnthroPlus software here for regression testing.",
+  "height_for_age": [
+    {
+      "description": "Boy aged 10 years (120 months) with median height",
+      "sex": "M",
+      "age_months": 120,
+      "L": 1.0,
+      "M": 138.44,
+      "S": 0.043,
+      "height_cm": 138.44,
+      "expected_z": 0.0,
+      "expected_percentile": 50.0,
+      "expected_classification": "Me'yor (Normal)"
+    },
+    {
+      "description": "Girl aged 10 years (120 months) with stunted height (Z < -2)",
+      "sex": "F",
+      "age_months": 120,
+      "L": 1.0,
+      "M": 138.60,
+      "S": 0.045,
+      "height_cm": 124.0,
+      "expected_z": -2.341,
+      "expected_classification": "Past bo'ylilik (Stunting)"
+    }
+  ],
+  "bmi_for_age": [
+    {
+      "description": "Boy aged 12 years (144 months) with normal BMI",
+      "sex": "M",
+      "age_months": 144,
+      "L": -1.45,
+      "M": 17.80,
+      "S": 0.125,
+      "bmi": 17.80,
+      "expected_z": 0.0,
+      "expected_percentile": 50.0,
+      "expected_classification": "Me'yor (Normal)"
+    },
+    {
+      "description": "Extreme obesity tail test (Z > 3 with WHO restricted extrapolation)",
+      "sex": "M",
+      "age_months": 144,
+      "L": -1.45,
+      "M": 17.80,
+      "S": 0.125,
+      "bmi": 32.5,
+      "apply_tail_adjustment": true,
+      "expected_z_min": 3.0,
+      "expected_classification": "Semizlik (Obesity)"
+    }
+  ],
+  "logarithmic_case_L_zero": {
+    "description": "Mathematical verification of L=0 yielding ln(X/M)/S",
+    "L": 0.0,
+    "M": 20.0,
+    "S": 0.1,
+    "X": 22.1034,
+    "expected_z": 1.0
+  }
+}

@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Avtomatik hisoblash va Z-score" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Avtomatik hisoblash" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "Avtomatik hisoblangan ko'rsatkichlar va WHO Z-score" %}</h3>
+    </div>
+</div>
+
+<!-- Scientific Algorithm Notice -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+            <h5 class="fw-bold text-dark mb-2 d-flex align-items-center gap-2">
+                <i class="bi bi-cpu-fill text-primary"></i>
+                <span>{% trans "WHO 2007 LMS hisoblash algoritmi" %}</span>
+            </h5>
+            <p class="text-muted small mb-2">
+                {% trans "Box-Cox quvvat o'zgarishi formulasiga asoslangan:" %}
+            </p>
+            <div class="p-3 bg-light rounded-3 font-monospace small mb-3">
+                Z = ((X / M)^L - 1) / (L * S) &nbsp; [agar L &ne; 0]<br>
+                Z = ln(X / M) / S &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [agar L = 0]<br>
+                Percentile = &Phi;(Z) &times; 100
+            </div>
+            <p class="text-muted small mb-0">
+                <strong>{% trans "WHO Tail Adjustment:" %}</strong>
+                {% trans "TVI (BMI-for-age) ko'rsatkichi uchun |Z| > 3 bo'lganda JSSTning restricted linear extrapolation tuzatishi qo'llaniladi." %}
+            </p>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+            <h5 class="fw-bold text-dark mb-2 d-flex align-items-center gap-2">
+                <i class="bi bi-tag-fill text-warning"></i>
+                <span>{% trans "Antropometrik baholash toifalari (WHO)" %}</span>
+            </h5>
+            <div class="table-responsive small">
+                <table class="table table-sm table-borderless mb-0">
+                    <thead>
+                        <tr class="text-muted border-bottom">
+                            <th>{% trans "Ko'rsatkich" %}</th>
+                            <th>{% trans "Z-score diapazoni" %}</th>
+                            <th>{% trans "Ilmiy tavsif" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="5" class="fw-bold align-middle">BMI-for-age</td>
+                            <td>Z &lt; -3.0</td>
+                            <td><span class="badge bg-danger-subtle text-danger">{% trans "O'ta ozg'inlik (Severe thinness)" %}</span></td>
+                        </tr>
+                        <tr>
+                            <td>-3.0 &le; Z &lt; -2.0</td>
+                            <td><span class="badge bg-warning-subtle text-warning text-dark">{% trans "Ozg'inlik (Thinness)" %}</span></td>
+                        </tr>
+                        <tr>
+                            <td>-2.0 &le; Z &le; +1.0</td>
+                            <td><span class="badge bg-success-subtle text-success">{% trans "Me'yor (Normal)" %}</span></td>
+                        </tr>
+                        <tr>
+                            <td>+1.0 &lt; Z &le; +2.0</td>
+                            <td><span class="badge bg-warning-subtle text-warning text-dark">{% trans "Ortiqcha vazn (Overweight)" %}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Z &gt; +2.0</td>
+                            <td><span class="badge bg-danger-subtle text-danger">{% trans "Semizlik (Obesity)" %}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results List -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-card-checklist text-primary me-2"></i>{% trans "Oxirgi hisoblangan ilmiy natijalar" %}
+        </h5>
+        <span class="badge bg-light text-muted border">{% trans "So'nggi 100 ta yozuv" %}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover table-scientific align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">{% trans "Ishtirokchi" %}</th>
+                    <th>{% trans "Tashrif" %}</th>
+                    <th>{% trans "Ko'rsatkich" %}</th>
+                    <th>{% trans "Hisoblangan qiymat" %}</th>
+                    <th>{% trans "Z-score (SD)" %}</th>
+                    <th>{% trans "Persentil (%)" %}</th>
+                    <th>{% trans "Baholash toifasi" %}</th>
+                    <th class="pe-4">{% trans "Standart / Algoritm" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                    <tr>
+                        <td class="ps-4">
+                            <a href="{% url 'participants:detail' r.visit.participant.pk %}" class="fw-bold text-primary font-monospace text-decoration-none">
+                                {{ r.visit.participant.study_code }}
+                            </a>
+                        </td>
+                        <td>#{{ r.visit.visit_number }} ({{ r.visit.visit_date|date:"Y-m-d" }})</td>
+                        <td>
+                            <div class="fw-semibold text-dark">{{ r.indicator_name|default:r.indicator_code }}</div>
+                            <div class="text-muted small font-monospace">{{ r.indicator_code }}</div>
+                        </td>
+                        <td><span class="fw-bold">{{ r.value }}</span> {{ r.unit }}</td>
+                        <td>
+                            {% if r.z_score is not None %}
+                                <span class="badge bg-light text-dark border font-monospace">{{ r.z_score }}</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.percentile is not None %}
+                                <span class="fw-medium">{{ r.percentile }}%</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.classification %}
+                                <span class="badge bg-primary-subtle text-primary border">{{ r.classification }}</span>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td class="pe-4 text-muted small font-monospace">
+                            {{ r.reference_version }} / {{ r.algorithm_version }}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">
+                            {% trans "Hozircha hisoblangan natijalar mavjud emas." %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

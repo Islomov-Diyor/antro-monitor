@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Yangi tashrif qo'shish" %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'participants:list' %}">{% trans "O'quvchilar" %}</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'participants:detail' participant.pk %}">{{ participant.study_code }}</a></li>
+                <li class="breadcrumb-item active">{% trans "Tashrif qo'shish" %}</li>
+            </ol>
+        </nav>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+            <div class="card-header bg-success text-white p-4">
+                <h4 class="fw-bold mb-1">
+                    <i class="bi bi-calendar-check-fill me-2"></i>{% trans "Yangi tadqiqot tashrifini qayd etish" %}
+                </h4>
+                <div class="small text-white-50">
+                    {% trans "Ishtirokchi:" %} <strong>{{ participant.study_code }}</strong> ({{ participant.get_sex_display }})
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{% trans "Tashrif tartib raqami" %} <span class="text-danger">*</span></label>
+                        {{ form.visit_number }}
+                        <div class="form-text small">{% trans "Boshlang'ich tashrif = 1, yillik monitoring = 2, 3..." %}</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{% trans "Tashrif sanasi" %} <span class="text-danger">*</span></label>
+                        {{ form.visit_date }}
+                        <div class="form-text small">{% trans "Ushbu sana bo'yicha ishtirokchining oylardagi aniq yoshi avtomatik hisoblanadi." %}</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">{% trans "Qo'shimcha izohlar" %}</label>
+                        {{ form.notes }}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <a href="{% url 'participants:detail' participant.pk %}" class="btn btn-outline-secondary px-4">
+                            {% trans "Bekor qilish" %}
+                        </a>
+                        <button type="submit" class="btn btn-success px-5 shadow-sm">
+                            <i class="bi bi-arrow-right-circle me-1"></i> {% trans "Keyingi bosqich (O'lchovlarni kiritish)" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

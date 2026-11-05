@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Ilmiy hisobotlar va eksport" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Ilmiy hisobotlar" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "Ilmiy hisobotlar, Ma'lumotlar eksporti va Tahlil fayllari" %}</h3>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Excel Export Card -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 border-start border-4 border-success">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="kpi-icon-box bg-success-subtle text-success fs-3">
+                    <i class="bi bi-file-earmark-excel-fill"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold text-dark mb-0">{% trans "Multi-sheet Excel Ilmiy Eksporti (.xlsx)" %}</h5>
+                    <span class="text-muted small">{% trans "openpyxl kutubxonasi orqali shakllantiriladi" %}</span>
+                </div>
+            </div>
+            <p class="text-secondary small mb-3">
+                {% trans "Ushbu eksport quyidagi 3 ta alohida varaqni (sheet) o'z ichiga oladi:" %}
+            </p>
+            <ul class="small text-muted mb-4">
+                <li><strong>{% trans "1-varaq (Ishtirokchilar va Tashriflar):" %}</strong> {% trans "ID, jins, tug'ilgan sana, hudud, tuman, maktab, aniq oylardagi yosh." %}</li>
+                <li><strong>{% trans "2-varaq (O'lchovlar va Z-score):" %}</strong> {% trans "Bo'y, vazn, BMI, WHO 2007 Z-score, persentillar, WHtR, o'tirish bo'yi." %}</li>
+                <li><strong>{% trans "3-varaq (Metama'lumotlar):" %}</strong> {% trans "Tadqiqot maqsadi, algoritm versiyasi, sanalar va mas'ul tadqiqotchi." %}</li>
+            </ul>
+
+            <form method="get" action="{% url 'reports:export_excel' %}" class="mt-auto">
+                <div class="input-group">
+                    <select name="region" class="form-select form-select-sm">
+                        <option value="">-- {% trans "Barcha hududlar bo'yicha" %} --</option>
+                        {% for r in regions %}
+                            <option value="{{ r.id }}">{{ r.name_uz }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-success btn-sm px-4">
+                        <i class="bi bi-download me-1"></i> {% trans "Excel yuklab olish" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CSV Export Card -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100 p-4 border-start border-4 border-primary">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="kpi-icon-box bg-primary-subtle text-primary fs-3">
+                    <i class="bi bi-file-earmark-code-fill"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold text-dark mb-0">{% trans "Statistik tahlil uchun toza CSV (.csv)" %}</h5>
+                    <span class="text-muted small">{% trans "R, SPSS, Stata, SAS va Python (Pandas) dasturlari uchun" %}</span>
+                </div>
+            </div>
+            <p class="text-secondary small mb-3">
+                {% trans "To'g'ridan-to'g'ri statistik dasturlarga import qilish uchun maxsus formatlangan jadval. Barcha ustun nomlari standart inglizcha identifikatorlarda (study_code, sex, age_months, hfa_zscore, bfa_zscore) beriladi." %}
+            </p>
+            <div class="bg-light p-3 rounded-3 font-monospace small mb-4 text-truncate">
+                study_code,sex,birth_date,region,visit_number,age_months,height_cm,weight_kg,bmi,hfa_zscore,bfa_zscore...
+            </div>
+
+            <div class="mt-auto">
+                <a href="{% url 'reports:export_csv' %}" class="btn btn-primary btn-sm px-4 w-100">
+                    <i class="bi bi-download me-1"></i> {% trans "CSV yuklab olish (UTF-8 BOM)" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scientific Ethics Note -->
+<div class="alert alert-info border border-info rounded-4 p-3 small mb-5">
+    <i class="bi bi-info-circle-fill me-1"></i>
+    <strong>{% trans "Eksport xavfsizligi va maxfiylik:" %}</strong>
+    {% trans "Eksport qilingan hech bir faylda o'quvchilarning shaxsiy ismi-sharifi yoki telefon raqamlari mavjud bo'lmaydi. Barcha tahlillar anonimlashtirilgan AM-kodi orqali amalga oshiriladi. Har bir eksport amali Audit jurnaliga qayd etiladi." %}
+</div>
+{% endblock %}

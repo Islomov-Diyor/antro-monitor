@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% if form.instance.pk %}{% trans "Ishtirokchini tahrirlash" %}{% else %}{% trans "Yangi ishtirokchi qo'shish" %}{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'participants:list' %}">{% trans "O'quvchilar" %}</a></li>
+                <li class="breadcrumb-item active">
+                    {% if form.instance.pk %}{{ form.instance.study_code }}{% else %}{% trans "Yangi" %}{% endif %}
+                </li>
+            </ol>
+        </nav>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+            <div class="card-header bg-primary text-white p-4">
+                <h4 class="fw-bold mb-1">
+                    <i class="bi bi-person-badge-fill me-2"></i>
+                    {% if form.instance.pk %}
+                        {% trans "Ishtirokchi ma'lumotlarini tahrirlash" %} ({{ form.instance.study_code }})
+                    {% else %}
+                        {% trans "Yangi ishtirokchini ro'yxatga olish" %}
+                    {% endif %}
+                </h4>
+                <p class="mb-0 text-white-50 small">
+                    {% trans "Tadqiqot kodi va demografik ma'lumotlarni kiriting. Hududlar ketma-ket kaskad shaklida tanlanadi." %}
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for err in form.non_field_errors %}{{ err }}<br>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" id="participantForm">
+                    {% csrf_token %}
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h5 class="fw-bold text-dark border-bottom pb-2">
+                                <i class="bi bi-geo-alt-fill text-primary me-2"></i>{% trans "1. Geografik joylashuv (Kaskadli tanlov)" %}
+                            </h5>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Viloyat / Hudud" %} <span class="text-danger">*</span></label>
+                            {{ form.region }}
+                            {% if form.region.errors %}<div class="text-danger small">{{ form.region.errors }}</div>{% endif %}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Tuman / Shahar" %} <span class="text-danger">*</span></label>
+                            {{ form.district }}
+                            {% if form.district.errors %}<div class="text-danger small">{{ form.district.errors }}</div>{% endif %}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Maktab / Ta'lim muassasasi" %} <span class="text-danger">*</span></label>
+                            {{ form.school }}
+                            {% if form.school.errors %}<div class="text-danger small">{{ form.school.errors }}</div>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <h5 class="fw-bold text-dark border-bottom pb-2">
+                                <i class="bi bi-shield-lock-fill text-primary me-2"></i>{% trans "2. Tadqiqot kodi va Etik rozilik" %}
+                            </h5>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Tadqiqot kodi (Study Code)" %} <span class="text-danger">*</span></label>
+                            {{ form.study_code }}
+                            <div class="form-text small">{% trans "Format: AM-XXXXXX (masalan, AM-000101)" %}</div>
+                            {% if form.study_code.errors %}<div class="text-danger small">{{ form.study_code.errors }}</div>{% endif %}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Jinsi" %} <span class="text-danger">*</span></label>
+                            {{ form.sex }}
+                            {% if form.sex.errors %}<div class="text-danger small">{{ form.sex.errors }}</div>{% endif %}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Tug'ilgan sana" %} <span class="text-danger">*</span></label>
+                            {{ form.birth_date }}
+                            <div class="form-text small">{% trans "7–17 yosh oralig'i (61–228 oy)" %}</div>
+                            {% if form.birth_date.errors %}<div class="text-danger small">{{ form.birth_date.errors }}</div>{% endif %}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Qabul qilingan sana" %}</label>
+                            {{ form.enrollment_date }}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Tadqiqot shakli" %}</label>
+                            {{ form.study_type }}
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">{% trans "Ota-ona rozilik xati holati" %} <span class="text-danger">*</span></label>
+                            {{ form.consent_status }}
+                            {% if form.consent_status.errors %}<div class="text-danger small fw-semibold">{{ form.consent_status.errors }}</div>{% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Restricted PII Section (Visible only to Super Admin) -->
+                    {% if user.is_super_admin %}
+                        <div class="card border border-warning-subtle bg-warning-subtle bg-opacity-25 rounded-4 p-4 mb-4">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="bi bi-shield-fill-exclamation text-warning fs-4"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-0 text-dark">{% trans "Maxfiy shaxsiy ma'lumotlar (Faqat Super Admin ko'radi)" %}</h5>
+                                    <span class="text-muted small">{% trans "Ushbu ma'lumotlar alohida izolyatsiyalangan jadvalda saqlanadi va ilmiy tahlil/eksportga kiritilmaydi." %}</span>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">{% trans "Ismi" %}</label>
+                                    {{ form.first_name }}
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">{% trans "Familiyasi" %}</label>
+                                    {{ form.last_name }}
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">{% trans "Ota-ona telefoni" %}</label>
+                                    {{ form.contact_phone }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <a href="{% url 'participants:list' %}" class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-arrow-left me-1"></i> {% trans "Bekor qilish" %}
+                        </a>
+                        <button type="submit" class="btn btn-primary px-5 shadow-sm">
+                            <i class="bi bi-check2-circle me-1"></i> {% trans "Saqlash" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const regionSelect = document.getElementById('id_region');
+    const districtSelect = document.getElementById('id_district');
+    const schoolSelect = document.getElementById('id_school');
+
+    if (regionSelect && districtSelect && schoolSelect) {
+        regionSelect.addEventListener('change', function() {
+            const regionId = this.value;
+            districtSelect.innerHTML = '<option value="">-- {% trans "Tuman/shaharni tanlang" %} --</option>';
+            schoolSelect.innerHTML = '<option value="">-- {% trans "Avval tumanni tanlang" %} --</option>';
+
+            if (regionId) {
+                fetch(`/geography/api/districts/?region_id=${regionId}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        data.forEach(d => {
+                            const opt = document.createElement('option');
+                            opt.value = d.id;
+                            opt.textContent = d.name_uz;
+                            districtSelect.appendChild(opt);
+                        });
+                    });
+            }
+        });
+
+        districtSelect.addEventListener('change', function() {
+            const districtId = this.value;
+            schoolSelect.innerHTML = '<option value="">-- {% trans "Maktabni tanlang" %} --</option>';
+
+            if (districtId) {
+                fetch(`/geography/api/schools/?district_id=${districtId}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        data.forEach(s => {
+                            const opt = document.createElement('option');
+                            opt.value = s.id;
+                            opt.textContent = `${s.name} (${s.residence_type})`;
+                            schoolSelect.appendChild(opt);
+                        });
+                    });
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,165 @@
+/* ANTHRO-MONITOR: Modern Scientific & Biostatistical UI */
+:root {
+    --am-primary: #1E3A8A;
+    --am-secondary: #0F766E;
+    --am-accent: #2563EB;
+    --am-bg: #F8FAFC;
+    --am-card-bg: #FFFFFF;
+    --am-text-main: #0F172A;
+    --am-text-muted: #64748B;
+    --am-border-subtle: #E2E8F0;
+}
+
+body {
+    background-color: var(--am-bg);
+    color: var(--am-text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar-anthro {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.brand-badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* KPI Stat Cards */
+.kpi-card {
+    border-radius: 16px;
+    border: 1px solid var(--am-border-subtle);
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.kpi-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+/* 12-Module Speech-Bubble Grid */
+.speech-bubble-card {
+    position: relative;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border-width: 2.5px;
+    border-style: solid;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.speech-bubble-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Speech-bubble tail indicator */
+.speech-bubble-card::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 28px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid inherit;
+    border-top-color: inherit;
+    transition: transform 0.2s ease;
+}
+
+.speech-bubble-card:hover::after {
+    transform: translateY(2px);
+}
+
+.module-badge-id {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+/* Tables & Lists */
+.table-scientific th {
+    background-color: #F1F5F9;
+    color: #334155;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+/* Quality Control Indicators */
+.qc-badge-valid {
+    background-color: #DEF7EC;
+    color: #03543F;
+    font-weight: 600;
+    border: 1px solid #BCF0DA;
+}
+
+.qc-badge-warning {
+    background-color: #FEF08A;
+    color: #854D0E;
+    font-weight: 600;
+    border: 1px solid #FDE047;
+}
+
+.qc-badge-danger {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    font-weight: 600;
+    border: 1px solid #FECACA;
+}
+
+/* Scientific note alert */
+.scientific-notice {
+    background-color: #EFF6FF;
+    border-left: 4px solid #2563EB;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    color: #1E3A8A;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    border-top: 1px solid var(--am-border-subtle);
+    background-color: #FFFFFF;
+}
