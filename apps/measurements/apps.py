@@ -4,3 +4,4 @@ class MeasurementsConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.measurements'
     verbose_name = "Antropometrik o'lchovlar va sifat nazorati (QC)"
+

@@ -51,3 +51,4 @@ class School(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.district.name_uz} ({self.get_residence_type_display()})"
+

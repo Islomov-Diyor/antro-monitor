@@ -91,3 +91,4 @@ class StudyVisit(models.Model):
 
     def __str__(self):
         return f"{self.participant.study_code} - Tashrif #{self.visit_number} ({self.visit_date})"
+

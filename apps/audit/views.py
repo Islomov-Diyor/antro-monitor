@@ -26,3 +26,4 @@ class AuditLogListView(SupervisorOrAboveMixin, ListView):
         ctx['selected_action'] = self.request.GET.get('action', '')
         ctx['selected_model'] = self.request.GET.get('model', '')
         return ctx
+

@@ -81,3 +81,4 @@ class MeasurementQCService:
                 'replicates': data['replicates']
             }
         return summary
+

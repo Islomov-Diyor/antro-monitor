@@ -189,3 +189,4 @@ def generate_scientific_excel_export(user, region_id=None):
     wb.save(output)
     output.seek(0)
     return output
+

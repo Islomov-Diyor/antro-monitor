@@ -91,3 +91,4 @@ class StudyVisitForm(forms.ModelForm):
             'visit_date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
             'notes': forms.Textarea(attrs={'class': 'form-control', 'rows': 2, 'placeholder': _('Tashrif bo\'yicha izohlar...')}),
         }
+

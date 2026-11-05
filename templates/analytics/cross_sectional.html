@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block title %}{% trans "Statistik tahlil" %}{% endblock %}
+{% block title %}{% trans "Kesimli statistik tahlil" %}{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -14,20 +14,333 @@
         </nav>
         <h3 class="fw-bold mb-0">{% trans "Kesimli (Cross-Sectional) Biostatistik Tahlil" %}</h3>
     </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'reports:export_excel' %}" class="btn btn-outline-success rounded-pill px-3 shadow-sm">
+            <i class="bi bi-file-earmark-excel me-1"></i> {% trans "Excelga eksport" %}
+        </a>
+    </div>
 </div>
 
-<div class="card border-0 shadow-sm rounded-4 p-5 text-center mb-5">
-    <div class="py-4">
-        <i class="bi bi-graph-up-arrow fs-1 text-danger d-block mb-3"></i>
-        <h4 class="fw-bold text-dark">{% trans "Biostatistika moduli (Faza 2)" %}</h4>
-        <p class="text-muted col-md-7 mx-auto small">
-            {% trans "Ushbu modulda deskriptiv statistika (mean, SD, median, 95% CI), normal taqsimot testi (Shapiro-Wilk), parametrik va noparametrik gipotezalar tekshiruvi (t-test / Mann-Whitney, ANOVA / Kruskal-Wallis) hamda ko'p o'zgaruvchili regressiya tahlili joylashtiriladi." %}
-        </p>
-        <div class="mt-3">
-            <a href="{% url 'reports:export_excel' %}" class="btn btn-outline-primary rounded-pill px-4">
-                <i class="bi bi-download me-1"></i> {% trans "Xom ma'lumotlarni Excel formatida yuklab olish" %}
-            </a>
+<!-- Scientific Clustering Notice -->
+<div class="scientific-notice mb-4 d-flex align-items-center gap-3">
+    <i class="bi bi-diagram-2-fill fs-4 text-primary"></i>
+    <div>
+        <strong>{% trans "Biostatistika va klasterlanish eslatmasi:" %}</strong>
+        {% trans "Maktablar va hududlar bo'yicha to'plangan ma'lumotlarda klasterlanish (school/region clustering) effekti mavjud bo'lishi mumkin. Regressiya va gipotezalarni tekshirishda ierarxik dispersiyani hisobga olish tavsiya etiladi." %}
+    </div>
+</div>
+
+<!-- Filter & Configuration Toolbar -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-4">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted">{% trans "Antropometrik ko'rsatkich:" %}</label>
+                <select name="indicator" class="form-select form-select-sm">
+                    {% for code, label in indicator_options %}
+                        <option value="{{ code }}" {% if selected_indicator == code %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">{% trans "Jinsi:" %}</label>
+                <select name="sex" class="form-select form-select-sm">
+                    <option value="">-- {% trans "Barchasi" %} --</option>
+                    <option value="M" {% if selected_sex == 'M' %}selected{% endif %}>{% trans "O'g'il bolalar" %}</option>
+                    <option value="F" {% if selected_sex == 'F' %}selected{% endif %}>{% trans "Qiz bolalar" %}</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">{% trans "Hudud:" %}</label>
+                <select name="region" class="form-select form-select-sm">
+                    <option value="">-- {% trans "Barcha viloyatlar" %} --</option>
+                    {% for r in regions %}
+                        <option value="{{ r.id }}" {% if selected_region == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name_uz }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">{% trans "Guruhlash mezoni:" %}</label>
+                <select name="group_by" class="form-select form-select-sm">
+                    <option value="age_bracket" {% if group_by == 'age_bracket' %}selected{% endif %}>{% trans "Yosh guruhlari (4 toifa)" %}</option>
+                    <option value="age_group" {% if group_by == 'age_group' %}selected{% endif %}>{% trans "Har bir yosh (7, 8, 9...)" %}</option>
+                    <option value="sex" {% if group_by == 'sex' %}selected{% endif %}>{% trans "Jins bo'yicha" %}</option>
+                    <option value="residence" {% if group_by == 'residence' %}selected{% endif %}>{% trans "Hudud turi (Shahar / Qishloq)" %}</option>
+                    <option value="region" {% if group_by == 'region' %}selected{% endif %}>{% trans "Viloyatlar bo'yicha" %}</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">{% trans "Gipoteza taqqoslash:" %}</label>
+                <select name="comparison" class="form-select form-select-sm">
+                    <option value="sex" {% if comparison == 'sex' %}selected{% endif %}>{% trans "O'g'il vs Qiz bolalar" %}</option>
+                    <option value="residence" {% if comparison == 'residence' %}selected{% endif %}>{% trans "Shahar vs Qishloq" %}</option>
+                    <option value="region" {% if comparison == 'region' %}selected{% endif %}>{% trans "Viloyatlar (ANOVA)" %}</option>
+                </select>
+            </div>
+
+            <div class="col-md-1 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm" title="{% trans "Tahlilni yangilash" %}">
+                    <i class="bi bi-arrow-repeat me-1"></i> {% trans "Tahlil" %}
+                </button>
+            </div>
+
+            <div class="col-12 mt-2 pt-2 border-top d-flex align-items-center gap-4 text-muted small">
+                <div class="form-check form-switch mb-0">
+                    <input class="form-check-input" type="checkbox" name="bonferroni" value="1" id="bonferroniCheck" {% if bonferroni %}checked{% endif %}>
+                    <label class="form-check-label" for="bonferroniCheck">
+                        {% trans "Ko'p karrali taqqoslash tuzatishi (Bonferroni multiple-comparison correction)" %}
+                    </label>
+                </div>
+                <span><i class="bi bi-database me-1"></i> {% trans "Tahlildagi kuzatuvlar soni:" %} <strong>{{ total_observations }}</strong></span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Hypothesis Testing Result Box -->
+{% if hypothesis_result %}
+    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden border-start border-4 {% if hypothesis_result.is_significant %}border-danger{% else %}border-secondary{% endif %}">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clipboard2-check-fill fs-4 {% if hypothesis_result.is_significant %}text-danger{% else %}text-secondary{% endif %}"></i>
+                    <h5 class="fw-bold mb-0 text-dark">
+                        {{ hypothesis_result.test_name }}
+                    </h5>
+                </div>
+                <div>
+                    {% if hypothesis_result.is_significant %}
+                        <span class="badge bg-danger-subtle text-danger border border-danger px-3 py-2">
+                            <i class="bi bi-check-circle-fill me-1"></i> p &lt; 0.05 ({% trans "Statistik farq bor" %})
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary-subtle text-secondary border px-3 py-2">
+                            <i class="bi bi-dash-circle me-1"></i> p &ge; 0.05 ({% trans "Farq ahamiyatli emas" %})
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="row g-3 my-2 align-items-center">
+                <div class="col-md-3">
+                    <span class="text-muted small">{% trans "Test statistikasi:" %}</span>
+                    <span class="fs-5 fw-bold font-monospace text-dark ms-2">{{ hypothesis_result.statistic }}</span>
+                </div>
+                <div class="col-md-3">
+                    <span class="text-muted small">{% trans "p-qiymat (p-value):" %}</span>
+                    <span class="fs-5 fw-bold font-monospace ms-2 {% if hypothesis_result.is_significant %}text-danger{% else %}text-dark{% endif %}">
+                        {{ hypothesis_result.p_value_display|default:hypothesis_result.p_value }}
+                    </span>
+                </div>
+                {% if hypothesis_result.adjusted_p_value is not None %}
+                    <div class="col-md-3">
+                        <span class="text-muted small">{% trans "Bonferroni tuzatilgan p:" %}</span>
+                        <span class="fs-5 fw-bold font-monospace text-primary ms-2">{{ hypothesis_result.adjusted_p_value }}</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Mandatory Justification of Test Selection -->
+            <div class="bg-light p-3 rounded-3 small text-secondary mt-3">
+                <strong class="text-dark"><i class="bi bi-info-circle me-1"></i> {% trans "Ushbu test tanlanishining ilmiy asosi:" %}</strong>
+                <p class="mb-1 mt-1">{{ hypothesis_result.justification|safe }}</p>
+                <div class="fw-semibold text-dark">{{ hypothesis_result.conclusion }}</div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<!-- Descriptive Statistics Table -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-table text-primary me-2"></i>
+            {% trans "Deskriptiv statistika:" %} {{ selected_indicator_label }}
+        </h5>
+        <span class="badge bg-light text-muted border">{% trans "O'rtacha, SD, Mediana va 95% CI" %}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover table-scientific align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">{% trans "Guruh" %}</th>
+                    <th>N</th>
+                    <th>{% trans "O'rtacha (Mean &plusmn; SD)" %}</th>
+                    <th>{% trans "Standart xato (SE)" %}</th>
+                    <th>{% trans "Mediana [IQR]" %}</th>
+                    <th>Min &mdash; Max</th>
+                    <th>{% trans "95% Ishonchlilik oralig'i (95% CI)" %}</th>
+                    <th class="pe-4">{% trans "Shapiro-Wilk (Normallik)" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in grouped_results %}
+                    <tr>
+                        <td class="ps-4 fw-bold text-dark">{{ row.group_name }}</td>
+                        <td><span class="badge bg-light text-dark border font-monospace">{{ row.desc.n }}</span></td>
+                        <td>
+                            <span class="fw-bold text-primary">{{ row.desc.mean }}</span>
+                            <span class="text-muted small">&plusmn; {{ row.desc.sd }}</span>
+                        </td>
+                        <td><span class="font-monospace small">{{ row.desc.se }}</span></td>
+                        <td>
+                            <span class="fw-semibold">{{ row.desc.median }}</span>
+                            <span class="text-muted small">[{{ row.desc.iqr }}]</span>
+                        </td>
+                        <td class="small font-monospace">{{ row.desc.min }} &mdash; {{ row.desc.max }}</td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary font-monospace">
+                                [{{ row.desc.ci_lower }} &mdash; {{ row.desc.ci_upper }}]
+                            </span>
+                        </td>
+                        <td class="pe-4">
+                            {% if row.normality.is_normal %}
+                                <span class="badge bg-success-subtle text-success border" title="W={{ row.normality.statistic }}, p={{ row.normality.p_value }}">
+                                    <i class="bi bi-check2"></i> Normal (p &ge; 0.05)
+                                </span>
+                            {% else %}
+                                <span class="badge bg-warning-subtle text-warning border text-dark" title="W={{ row.normality.statistic }}, p={{ row.normality.p_value }}">
+                                    <i class="bi bi-exclamation"></i> Asimmetrik (p &lt; 0.05)
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">
+                            {% trans "Ushbu parametrlar bo'yicha ma'lumot topilmadi." %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Visual Chart: Group Means with Error Bars -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom">
+        <h6 class="fw-bold text-dark mb-0">
+            <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+            {% trans "Guruhlar bo'yicha o'rtacha qiymatlar va 95% ishonchlilik oralig'i (95% CI)" %}
+        </h6>
+    </div>
+    <div class="card-body p-4">
+        <div style="height: 280px;">
+            <canvas id="crossSectionalChart"></canvas>
         </div>
     </div>
 </div>
+
+<!-- Multiple Linear Regression Model -->
+{% if regression_result %}
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-calculator text-primary me-2"></i>{% trans "Ko'p o'zgaruvchili chiziqli regressiya modeli (OLS)" %}
+                </h5>
+                <span class="text-muted small">{% trans "Y = &beta;0 + &beta;1(Yosh) + &beta;2(Jins) + &beta;3(Shahar/Qishloq)" %}</span>
+            </div>
+            <div>
+                <span class="badge bg-light text-dark border px-3 py-2 font-monospace">
+                    {{ regression_result.summary_text }}
+                </span>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover table-scientific align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">{% trans "Mustaqil o'zgaruvchi" %}</th>
+                        <th>{% trans "Regressiya koeffitsiyenti (&beta;)" %}</th>
+                        <th>{% trans "Standart xato (SE)" %}</th>
+                        <th>{% trans "t-statistika" %}</th>
+                        <th>{% trans "p-qiymat" %}</th>
+                        <th>{% trans "95% Ishonchlilik oralig'i (&beta;)" %}</th>
+                        <th class="pe-4">{% trans "Ahamiyatlilik" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in regression_result.coefficients %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-dark">{{ c.label }}</td>
+                            <td><span class="fw-bold text-primary font-monospace">{{ c.coefficient }}</span></td>
+                            <td class="font-monospace small">{{ c.std_err }}</td>
+                            <td class="font-monospace small">{{ c.t_stat }}</td>
+                            <td>
+                                <span class="font-monospace {% if c.is_significant %}text-danger fw-bold{% endif %}">
+                                    {{ c.p_value }}
+                                </span>
+                            </td>
+                            <td class="font-monospace small">[{{ c.ci_lower }} &mdash; {{ c.ci_upper }}]</td>
+                            <td class="pe-4">
+                                {% if c.is_significant %}
+                                    <span class="badge bg-danger-subtle text-danger border">p &lt; 0.05</span>
+                                {% else %}
+                                    <span class="badge bg-light text-muted border">p &ge; 0.05</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const ctx = document.getElementById('crossSectionalChart').getContext('2d');
+    const labels = {{ chart_labels_json|safe }};
+    const means = {{ chart_means_json|safe }};
+    const ciLowers = {{ chart_ci_lowers_json|safe }};
+    const ciUppers = {{ chart_ci_uppers_json|safe }};
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "{% trans "O'rtacha qiymat (Mean)" %}",
+                data: means,
+                backgroundColor: 'rgba(37, 99, 235, 0.75)',
+                borderColor: '#2563EB',
+                borderWidth: 1.5,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top', align: 'end' },
+                tooltip: {
+                    callbacks: {
+                        label: function(c) {
+                            const idx = c.dataIndex;
+                            return `Mean: ${c.parsed.y} (95% CI: [${ciLowers[idx]} - ${ciUppers[idx]}])`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    grid: { color: 'rgba(226, 232, 240, 0.6)' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+});
+</script>
 {% endblock %}

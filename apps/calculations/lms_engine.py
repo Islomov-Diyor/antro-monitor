@@ -102,3 +102,4 @@ def classify_height_for_age(z: float) -> str:
         return "Me'yor (Normal)"
     else:
         return "Baland bo'ylilik (Tall stature)"
+

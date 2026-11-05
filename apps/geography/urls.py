@@ -8,3 +8,4 @@ urlpatterns = [
     path('api/districts/', api_get_districts, name='api_districts'),
     path('api/schools/', api_get_schools, name='api_schools'),
 ]
+

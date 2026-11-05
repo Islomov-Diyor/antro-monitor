@@ -27,3 +27,4 @@ def geography_overview(request):
         'total_districts': total_districts,
         'total_schools': total_schools,
     })
+

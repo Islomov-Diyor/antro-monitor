@@ -24,3 +24,4 @@ class StatisticianOrAboveMixin(LoginRequiredMixin, UserPassesTestMixin):
             self.request.user.is_supervisor or 
             self.request.user.is_statistician
         )
+

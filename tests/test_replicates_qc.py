@@ -49,3 +49,4 @@ def test_biological_plausibility_flagging(height_measurement_type):
     _, status_high, msg_high = MeasurementQCService.resolve_final_value(height_measurement_type, vals_high)
     assert status_high == QualityStatus.OUT_OF_RANGE_SUSPICIOUS
     assert "exceeds plausible limit" in msg_high
+

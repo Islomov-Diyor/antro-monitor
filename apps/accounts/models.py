@@ -67,3 +67,4 @@ class User(AbstractUser):
         if self.is_regional_operator:
             return self.assigned_region_id == (region.id if hasattr(region, 'id') else region)
         return True
+

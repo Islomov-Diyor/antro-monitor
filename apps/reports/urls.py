@@ -8,3 +8,4 @@ urlpatterns = [
     path('export/excel/', export_excel_view, name='export_excel'),
     path('export/csv/', export_csv_view, name='export_csv'),
 ]
+

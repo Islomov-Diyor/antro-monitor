@@ -104,3 +104,4 @@ def measurement_types_list(request):
         'types': types,
         'instruments': instruments,
     })
+

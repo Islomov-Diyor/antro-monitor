@@ -134,3 +134,4 @@ def global_context(request):
         'APP_VERSION': 'v1.0.0-MVP',
         'MODULE_CARDS': module_cards,
     }
+

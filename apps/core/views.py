@@ -65,3 +65,4 @@ def dashboard_view(request):
         'chart_boys_json': json.dumps(chart_boys),
         'chart_girls_json': json.dumps(chart_girls),
     })
+

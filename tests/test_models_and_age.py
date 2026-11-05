@@ -121,3 +121,4 @@ def test_participant_identity_isolated_table():
     )
     assert identity.first_name == "Alisher"
     assert participant.identity.contact_phone == "+998901234567"
+

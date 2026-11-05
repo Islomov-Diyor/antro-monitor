@@ -28,3 +28,4 @@ Fayllar ushbu papkaga joylashtirilgach, quyidagi buyruqni bajaring:
 python manage.py import_who_reference
 ```
 Fayllar mavjud bo'lmasa, buyruq aniq va tushunarli ilmiy ogohlantirish beradi.
+

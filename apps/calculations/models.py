@@ -31,3 +31,4 @@ class CalculatedResult(models.Model):
     def __str__(self):
         z_str = f", Z={self.z_score}" if self.z_score is not None else ""
         return f"{self.visit.participant.study_code} - {self.indicator_code}: {self.value} {self.unit}{z_str}"
+

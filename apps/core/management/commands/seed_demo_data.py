@@ -336,3 +336,4 @@ class Command(BaseCommand):
 
                 # Compute visit 2 (will compute height velocity between V1 and V2!)
                 ScientificCalculationService.calculate_for_visit(visit2)
+

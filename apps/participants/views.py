@@ -218,3 +218,4 @@ class StudyVisitCreateView(LoginRequiredMixin, CreateView):
         ctx = super().get_context_data(**kwargs)
         ctx['participant'] = self.participant
         return ctx
+

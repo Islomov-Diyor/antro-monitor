@@ -85,3 +85,4 @@ def test_non_positive_inputs_raise_error():
         calculate_lms_zscore(X=-5.0, L=1.0, M=140.0, S=0.04)
     with pytest.raises(ValueError):
         calculate_lms_zscore(X=140.0, L=1.0, M=0.0, S=0.04)
+

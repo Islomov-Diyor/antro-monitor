@@ -66,3 +66,4 @@ def test_audit_log_signal():
     assert latest_log.model_name == 'Participant'
     assert latest_log.object_id == str(participant.pk)
     assert latest_log.action == AuditAction.CREATE
+

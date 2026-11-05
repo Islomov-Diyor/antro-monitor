@@ -7,3 +7,4 @@ urlpatterns = [
     path('cross-sectional/', cross_sectional_view, name='cross_sectional'),
     path('longitudinal/', longitudinal_view, name='longitudinal'),
 ]
+

@@ -123,3 +123,4 @@ class AnthropometricValue(models.Model):
 
     def __str__(self):
         return f"{self.visit.participant.study_code} - {self.measurement_type.code} [R{self.replicate_number}]: {self.value} {self.measurement_type.unit}"
+

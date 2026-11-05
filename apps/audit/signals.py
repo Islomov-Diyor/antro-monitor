@@ -65,3 +65,4 @@ def audit_post_delete(sender, instance, **kwargs):
         )
     except Exception:
         pass
+

@@ -6,3 +6,4 @@ app_name = 'core'
 urlpatterns = [
     path('', dashboard_view, name='dashboard'),
 ]
+

@@ -36,3 +36,4 @@ def test_regional_operator_isolation():
     # Supervisor has cross-regional access
     assert supervisor.can_access_region(region_tashkent) is True
     assert supervisor.can_access_region(region_samarkand) is True
+

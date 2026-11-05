@@ -16,3 +16,4 @@ urlpatterns = [
     path('<uuid:pk>/edit/', ParticipantUpdateView.as_view(), name='edit'),
     path('<uuid:participant_id>/visits/create/', StudyVisitCreateView.as_view(), name='visit_create'),
 ]
+

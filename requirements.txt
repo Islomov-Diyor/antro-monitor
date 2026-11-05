@@ -7,3 +7,4 @@ statsmodels>=0.14.0
 openpyxl>=3.1.2
 psycopg2-binary>=2.9.9
 python-dotenv>=1.0.1
+

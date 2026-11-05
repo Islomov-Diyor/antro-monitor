@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block title %}{% trans "Dinamik monitoring" %}{% endblock %}
+{% block title %}{% trans "Dinamik monitoring va aralash modellar" %}{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -12,22 +12,230 @@
                 <li class="breadcrumb-item active">{% trans "Dinamik monitoring" %}</li>
             </ol>
         </nav>
-        <h3 class="fw-bold mb-0">{% trans "Longitudinal O'sish Dinamikasi va Yillik Bo'y Tezligi" %}</h3>
+        <h3 class="fw-bold mb-0">{% trans "Dinamik (Longitudinal) O'sish Monitoringi va Mixed-Effects Modellari" %}</h3>
+    </div>
+    <div>
+        <a href="{% url 'reports:export_excel' %}" class="btn btn-outline-success rounded-pill px-3 shadow-sm">
+            <i class="bi bi-file-earmark-excel me-1"></i> {% trans "Excelga eksport" %}
+        </a>
     </div>
 </div>
 
-<div class="card border-0 shadow-sm rounded-4 p-5 text-center mb-5">
-    <div class="py-4">
-        <i class="bi bi-activity fs-1 text-info d-block mb-3"></i>
-        <h4 class="fw-bold text-dark">{% trans "Dinamik monitoring va aralash modellar (Faza 2)" %}</h4>
-        <p class="text-muted col-md-7 mx-auto small">
-            {% trans "Ushbu modulda 2 va undan ortiq tashrifga ega o'quvchilarning individual o'sish traektoriyalari, yillik o'sish tezligi (velocity cm/year) hamda maktab va hudud klasterlarini inobatga oluvchi Linear Mixed-Effects Models (MixedLM) tahlillari taqdim etiladi." %}
-        </p>
-        <div class="mt-3">
-            <a href="{% url 'participants:list' %}" class="btn btn-outline-info rounded-pill px-4">
-                <i class="bi bi-people me-1"></i> {% trans "O'quvchilar individual kartalarini ko'rish" %}
-            </a>
+<!-- Scientific Notice regarding repeated measures and clustering -->
+<div class="scientific-notice mb-4 d-flex align-items-center gap-3">
+    <i class="bi bi-activity fs-3 text-primary"></i>
+    <div>
+        <strong>{% trans "Longitudinal metodologiya va klasterlanish:" %}</strong>
+        {% trans "Takroriy o'lchovlar o'tkazilgan tadqiqotlarda oddiy OLS regressiyasi subyektlararo korrelyatsiyani hisobga ololmaydi. Statsmodels MixedLM (Linear Mixed-Effects Models) bolalar ichki o'sish korrelyatsiyasini (random intercept) va maktab klasterlarini to'liq modellashtiradi." %}
+    </div>
+</div>
+
+<!-- Indicator Selection & KPIs -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <label class="form-label small fw-semibold text-muted mb-1">{% trans "Monitoring qilinuvchi parametr:" %}</label>
+            <form method="get">
+                <div class="input-group">
+                    <select name="indicator" class="form-select form-select-sm" onchange="this.form.submit()">
+                        {% for code, label in indicator_options %}
+                            <option value="{{ code }}" {% if selected_indicator == code %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </form>
+            <div class="small text-muted mt-2">
+                {% trans "Tanlangan:" %} <span class="fw-bold text-primary">{{ selected_indicator_label }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="text-muted small text-uppercase fw-semibold">{% trans "Dinamik monitoring kohortasi (&ge;2 tashrif)" %}</div>
+            <div class="fs-2 fw-bold text-dark mt-1">{{ multi_participants_count }} {% trans "nafar o'quvchi" %}</div>
+            <div class="small text-success mt-1"><i class="bi bi-check-circle"></i> {% trans "Takroriy tashriflar mavjud" %}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="text-muted small text-uppercase fw-semibold">{% trans "Jami takroriy kuzatuvlar" %}</div>
+            <div class="fs-2 fw-bold text-dark mt-1">{{ total_longitudinal_visits }} {% trans "ta tashrif" %}</div>
+            <div class="small text-muted mt-1"><i class="bi bi-arrow-repeat"></i> {% trans "MixedLM tahlili uchun" %}</div>
         </div>
     </div>
 </div>
+
+<!-- Interactive Spaghetti Plot: Individual Growth Trajectories -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="fw-bold mb-0 text-dark">
+                <i class="bi bi-graph-up text-primary me-2"></i>{% trans "Individual o'sish traektoriyalari (Spaghetti Plot)" %}
+            </h5>
+            <span class="text-muted small">{% trans "Har bir chiziq bitta o'quvchining yosh bo'yicha dinamikasini aks ettiradi" %}</span>
+        </div>
+        <span class="badge bg-light text-muted border">Chart.js Dynamic Trajectories</span>
+    </div>
+    <div class="card-body p-4">
+        <div style="height: 350px;">
+            <canvas id="spaghettiPlot"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Annual Velocity Table -->
+{% if velocity_by_age %}
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0 text-dark">
+                <i class="bi bi-speedometer2 text-success me-2"></i>{% trans "Yillik bo'y o'sish tezligi (Annual Height Velocity, cm/yil)" %}
+            </h5>
+            <span class="badge bg-success-subtle text-success border">{% trans "Tashriflar oralig'idagi o'zgarish" %}</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover table-scientific align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">{% trans "Yosh guruhi" %}</th>
+                        <th>{% trans "O'g'il bolalar tezligi (cm/yil)" %}</th>
+                        <th>{% trans "O'g'il bolalar (N)" %}</th>
+                        <th>{% trans "Qiz bolalar tezligi (cm/yil)" %}</th>
+                        <th>{% trans "Qiz bolalar (N)" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in velocity_by_age %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-dark">{{ row.age_bracket }}</td>
+                            <td>
+                                <span class="fw-bold text-primary font-monospace">{{ row.boys_mean|default:"-" }}</span> cm/yil
+                            </td>
+                            <td>{{ row.boys_n }}</td>
+                            <td>
+                                <span class="fw-bold text-danger font-monospace">{{ row.girls_mean|default:"-" }}</span> cm/yil
+                            </td>
+                            <td>{{ row.girls_n }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+<!-- Linear Mixed-Effects Models (MixedLM) Results -->
+{% if mixedlm_result %}
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-cpu text-primary me-2"></i>{% trans "Linear Mixed-Effects Model (statsmodels MixedLM)" %}
+                </h5>
+                <span class="text-muted small">{% trans "Formula: Value ~ Age + Sex + (1 | Subject)" %}</span>
+            </div>
+            <div>
+                <span class="badge bg-primary-subtle text-primary border font-monospace px-3 py-2">
+                    ICC = {{ mixedlm_result.icc }} | AIC = {{ mixedlm_result.aic }}
+                </span>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-scientific align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">{% trans "Fiksirlangan effektlar (Fixed Effects)" %}</th>
+                        <th>{% trans "Koeffitsiyent (&beta;)" %}</th>
+                        <th>{% trans "Standart xato (SE)" %}</th>
+                        <th>{% trans "z-statistika" %}</th>
+                        <th>{% trans "p-qiymat" %}</th>
+                        <th class="pe-4">{% trans "Ahamiyatlilik" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in mixedlm_result.fixed_effects %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-dark">{{ p.label }}</td>
+                            <td><span class="fw-bold text-primary font-monospace">{{ p.estimate }}</span></td>
+                            <td class="font-monospace small">{{ p.std_err }}</td>
+                            <td class="font-monospace small">{{ p.z_stat }}</td>
+                            <td>
+                                <span class="font-monospace {% if p.is_sig %}text-danger fw-bold{% endif %}">
+                                    {{ p.p_value }}
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                {% if p.is_sig %}
+                                    <span class="badge bg-danger-subtle text-danger border">p &lt; 0.05</span>
+                                {% else %}
+                                    <span class="badge bg-light text-muted border">p &ge; 0.05</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-light p-3 small text-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <i class="bi bi-info-circle me-1 text-primary"></i>
+                    <strong>{% trans "Dispersiya komponentlari:" %}</strong>
+                    {% trans "Subyektlararo dispersiya" %} (&sigma;&sup2;<sub>u</sub>) = <strong>{{ mixedlm_result.random_variance }}</strong> | 
+                    {% trans "Qoldiq dispersiya" %} (&sigma;&sup2;<sub>e</sub>) = <strong>{{ mixedlm_result.residual_variance }}</strong>
+                </div>
+                <div class="col-md-6 text-md-end text-muted">
+                    {{ mixedlm_result.note }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const ctx = document.getElementById('spaghettiPlot').getContext('2d');
+    const datasets = {{ trajectories_json|safe }};
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    type: 'linear',
+                    title: { display: true, text: "{% trans "Yosh (yillarda)" %}" },
+                    min: 6.5,
+                    max: 18.0
+                },
+                y: {
+                    title: { display: true, text: "{{ selected_indicator_label }}" }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 10, font: { size: 10 } }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(c) {
+                            return `${c.dataset.label}: ${c.parsed.y} (${c.parsed.x} yoshda)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
 {% endblock %}

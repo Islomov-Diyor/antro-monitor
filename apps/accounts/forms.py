@@ -33,3 +33,4 @@ class UserForm(forms.ModelForm):
             'assigned_region': forms.Select(attrs={'class': 'form-select'}),
             'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
+

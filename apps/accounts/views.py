@@ -48,3 +48,4 @@ class UserUpdateView(SuperAdminRequiredMixin, UpdateView):
     def form_valid(self, form):
         messages.success(self.request, _("Foydalanuvchi ma'lumotlari yangilandi."))
         return super().form_valid(form)
+

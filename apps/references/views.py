@@ -38,3 +38,4 @@ def national_reference_scaffold_view(request):
         'national_curves': national_curves,
         'has_curves': national_curves.exists(),
     })
+

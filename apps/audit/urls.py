@@ -6,3 +6,4 @@ app_name = 'audit'
 urlpatterns = [
     path('', AuditLogListView.as_view(), name='list'),
 ]
+

@@ -22,3 +22,4 @@ def recalculate_visit_view(request, visit_id):
     ScientificCalculationService.calculate_for_visit(visit)
     messages.success(request, _(f"Tashrif #{visit.visit_number} uchun barcha hisob-kitoblar qaytadan muvaffaqiyatli bajarildi."))
     return redirect('participants:detail', pk=visit.participant.pk)
+

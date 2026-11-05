@@ -34,3 +34,4 @@ class AuditLog(models.Model):
     def __str__(self):
         user_str = self.user.username if self.user else "System"
         return f"[{self.timestamp.strftime('%Y-%m-%d %H:%M:%S')}] {user_str} - {self.action} on {self.model_name}:{self.object_id}"
+

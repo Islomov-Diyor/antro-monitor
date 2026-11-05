@@ -7,3 +7,4 @@ urlpatterns = [
     path('', measurement_types_list, name='list'),
     path('visit/<uuid:visit_id>/entry/', measurement_entry_view, name='entry'),
 ]
+
