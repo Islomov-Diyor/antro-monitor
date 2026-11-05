@@ -1,0 +1,82 @@
+# English translation for ANTHRO-MONITOR.
+msgid ""
+msgstr ""
+"Project-Id-Version: ANTHRO-MONITOR 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-05 20:00+0500\n"
+"PO-Revision-Date: 2026-11-05 20:00+0500\n"
+"Last-Translator: Anthro-Monitor Team\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boshqaruv paneli"
+msgstr "Dashboard"
+
+msgid "O'quvchilar bazasi"
+msgstr "Participants Registry"
+
+msgid "Antropometrik o'lchovlar"
+msgstr "Anthropometric Measurements"
+
+msgid "Avtomatik hisoblash"
+msgstr "Automatic Calculations"
+
+msgid "Me'yorlar bazasi"
+msgstr "Reference Standards"
+
+msgid "Statistik tahlil"
+msgstr "Statistical Analysis"
+
+msgid "Dinamik monitoring"
+msgstr "Longitudinal Monitoring"
+
+msgid "Demografik ma'lumotlar"
+msgstr "Demographics & Geography"
+
+msgid "Tekshirish usullari"
+msgstr "Measurement Protocols & QC"
+
+msgid "Qo'shimcha ma'lumotlar"
+msgstr "Additional Research Data"
+
+msgid "Tizim sozlamalari"
+msgstr "System Settings"
+
+msgid "Ma'lumotlar xavfsizligi"
+msgstr "Data Security & Consent"
+
+msgid "Ilmiy hisobotlar"
+msgstr "Reports & Exports"
+
+msgid "Jami o'quvchilar"
+msgstr "Total Participants"
+
+msgid "Qamrab olingan hududlar"
+msgstr "Monitored Regions"
+
+msgid "Tashriflar soni"
+msgstr "Total Visits"
+
+msgid "Tadqiqotchilar"
+msgstr "Active Researchers"
+
+msgid "Tizimga kirish"
+msgstr "Sign In"
+
+msgid "Tizimdan chiqish"
+msgstr "Log Out"
+
+msgid "Yangi o'quvchi qo'shish"
+msgstr "Add Participant"
+
+msgid "O'g'il bolalar"
+msgstr "Boys"
+
+msgid "Qiz bolalar"
+msgstr "Girls"
+
+msgid "Eksport"
+msgstr "Export"

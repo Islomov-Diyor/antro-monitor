@@ -10,7 +10,7 @@
             <ol class="breadcrumb mb-1 small">
                 <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
                 <li class="breadcrumb-item"><a href="{% url 'references:who_list' %}">{% trans "Me'yorlar" %}</a></li>
-                <li class="breadcrumb-item active">{% trans "Milliy me'yorlar" %}</li>
+                <li class="breadcrumb-item active">{% trans "Milliy me'yorlar skaffoldi" %}</li>
             </ol>
         </nav>
         <h3 class="fw-bold mb-0">{% trans "O'zbekiston Milliy Me'yoriy Egri Chiziqlari (Skaffold)" %}</h3>
@@ -31,71 +31,194 @@
                 {% trans "DIQQAT: Yetarli statistik tanlanma talab etiladi; Dastlabki me'yoriy model" %}
             </h5>
             <p class="mb-0 text-dark small" style="line-height: 1.5;">
-                {% trans "Milliy me'yoriy egri chiziqlarni (LMS / GAMLSS) tasdiqlash uchun har bir yosh-jins guruhida kamida 200–300 nafardan kam bo'lmagan reprezentativ tanlanma to'planishi lozim. Hozirgi bosqichda tizim faqat me'yorlarni hisoblash moduli va R/GAMLSS integratsiyasi uchun tayyor interfeys (scaffold) sifatida xizmat qiladi. Soxta egri chiziqlar chizilmaydi; WHO va Milliy natijalar har doim alohida hisoblanadi va ko'rsatiladi." %}
+                {% trans "Milliy me'yoriy egri chiziqlarni (LMS / GAMLSS / Quantile Regression) tasdiqlash uchun har bir yosh-jins qatlamida (stratum) kamida 200 nafardan reprezentativ tanlanma talab etiladi. Tizim soxta egri chiziqlarni kiritmaydi; R/GAMLSS dasturiy ta'minoti orqali hisoblangan smoothing natijalarini qabul qilish uchun toza ilmiy servis interfeysi taqdim etiladi. JSST va Milliy natijalar doimo alohida saqlanadi va namoyish etiladi." %}
             </p>
         </div>
     </div>
 </div>
 
-<!-- Modeling Parameters Panel -->
+<!-- Configuration Form -->
 <div class="card border-0 shadow-sm rounded-4 mb-4">
-    <div class="card-header bg-white py-3 px-4 border-bottom">
-        <h5 class="fw-bold mb-0 text-dark">
-            <i class="bi bi-sliders text-primary me-2"></i>{% trans "Milliy model parametrlari konfiguratsiyasi" %}
-        </h5>
-    </div>
     <div class="card-body p-4">
-        <form class="row g-3">
+        <form method="get" class="row g-3 align-items-end">
             <div class="col-md-3">
                 <label class="form-label small fw-semibold text-muted">{% trans "Ko'rsatkich:" %}</label>
-                <select class="form-select form-select-sm" disabled>
-                    <option selected>{% trans "Bo'y uzunligi (Height-for-age)" %}</option>
-                    <option>{% trans "Tana vazni indeksi (BMI-for-age)" %}</option>
+                <select name="indicator" class="form-select form-select-sm">
+                    {% for code, label in indicators %}
+                        <option value="{{ code }}" {% if selected_indicator == code %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <label class="form-label small fw-semibold text-muted">{% trans "Jinsi:" %}</label>
-                <select class="form-select form-select-sm" disabled>
-                    <option selected>{% trans "O'g'il bolalar (Boys)" %}</option>
-                    <option>{% trans "Qiz bolalar (Girls)" %}</option>
+                <select name="sex" class="form-select form-select-sm">
+                    <option value="M" {% if selected_sex == 'M' %}selected{% endif %}>{% trans "O'g'il bolalar" %}</option>
+                    <option value="F" {% if selected_sex == 'F' %}selected{% endif %}>{% trans "Qiz bolalar" %}</option>
                 </select>
             </div>
             <div class="col-md-3">
-                <label class="form-label small fw-semibold text-muted">{% trans "Statistik model:" %}</label>
+                <label class="form-label small fw-semibold text-muted">{% trans "Hudud qamrovi:" %}</label>
+                <select name="region" class="form-select form-select-sm">
+                    <option value="">-- {% trans "Barcha viloyatlar (Milliy miqyos)" %} --</option>
+                    {% for r in regions %}
+                        <option value="{{ r.id }}" {% if selected_region == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name_uz }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">{% trans "Model turi:" %}</label>
                 <select class="form-select form-select-sm" disabled>
                     <option selected>LMS (Cole & Green)</option>
-                    <option>GAMLSS (Rigby & Stasinopoulos)</option>
+                    <option>GAMLSS (Rigby)</option>
                     <option>Quantile Regression</option>
                 </select>
             </div>
-            <div class="col-md-3">
-                <label class="form-label small fw-semibold text-muted">{% trans "Persentil darajalari:" %}</label>
-                <input type="text" class="form-control form-control-sm" value="3, 5, 10, 25, 50, 75, 90, 95, 97" readonly>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary btn-sm w-100 shadow-sm">
+                    <i class="bi bi-funnel me-1"></i> {% trans "Ko'rish" %}
+                </button>
             </div>
         </form>
     </div>
 </div>
 
-<!-- Comparison Area Scaffold (WHO vs National) -->
+<!-- Stratum Sample Readiness Overview -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="fw-bold mb-0 text-dark">
+                <i class="bi bi-bar-chart-steps text-primary me-2"></i>{% trans "Yosh qatlamlari bo'yicha tanlanma yetarliligi (7–17 yosh)" %}
+            </h5>
+            <span class="text-muted small">{% trans "Har bir yosh qatlami uchun minimal talab: 200 nafar o'quvchi" %}</span>
+        </div>
+        <div>
+            <span class="badge {% if sample_eval.is_fully_ready %}bg-success{% else %}bg-warning text-dark{% endif %} px-3 py-2">
+                {% trans "Umumiy yetarlilik:" %} {{ sample_eval.overall_progress }}% ({{ sample_eval.total_collected }} / {{ sample_eval.total_target }})
+            </span>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover table-scientific align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">{% trans "Yosh qatlami" %}</th>
+                    <th>{% trans "To'plangan hajm" %}</th>
+                    <th>{% trans "Maqsadli kvota" %}</th>
+                    <th>{% trans "Yetarlilik foizi" %}</th>
+                    <th class="pe-4">{% trans "Holat" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, s in sample_eval.strata.items %}
+                    <tr>
+                        <td class="ps-4 fw-bold font-monospace">{{ key }}</td>
+                        <td><span class="fw-bold text-primary font-monospace">{{ s.count }}</span> {% trans "nafar" %}</td>
+                        <td class="text-muted font-monospace">{{ s.target }}</td>
+                        <td style="width: 30%;">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="progress flex-grow-1" style="height: 8px;">
+                                    <div class="progress-bar {% if s.is_sufficient %}bg-success{% else %}bg-primary{% endif %}" role="progressbar" style="width: {{ s.percent }}%;"></div>
+                                </div>
+                                <span class="small font-monospace text-muted">{{ s.percent }}%</span>
+                            </div>
+                        </td>
+                        <td class="pe-4">
+                            {% if s.is_sufficient %}
+                                <span class="badge bg-success-subtle text-success border">{% trans "Yetarli" %}</span>
+                            {% else %}
+                                <span class="badge bg-warning-subtle text-warning border text-dark">{% trans "To'planmoqda" %}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Comparison Area: WHO vs National Reference Curve -->
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
     <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
-        <h5 class="fw-bold mb-0 text-dark">
-            <i class="bi bi-bezier2 text-primary me-2"></i>{% trans "JSST (WHO 2007) va O'zbekiston Milliy Me'yorlarini Taqqoslash Hududi" %}
-        </h5>
-        <span class="badge bg-secondary-subtle text-secondary">{% trans "R/GAMLSS Engine Plug-in Interface" %}</span>
+        <div>
+            <h5 class="fw-bold mb-0 text-dark">
+                <i class="bi bi-bezier2 text-primary me-2"></i>
+                {% trans "JSST (WHO 2007) va O'zbekiston Milliy Me'yorlari Mediana Taqqoslashi (P50)" %}
+            </h5>
+            <span class="text-muted small">{% trans "Xalqaro va milliy egri chiziqlar parallel vizual tahlili" %}</span>
+        </div>
+        <span class="badge bg-light text-muted border">R/GAMLSS Interface Ready</span>
     </div>
-    <div class="card-body p-5 text-center text-muted">
-        <div class="py-4">
-            <i class="bi bi-graph-up-arrow fs-1 text-primary d-block mb-3"></i>
-            <h5 class="fw-bold text-dark">{% trans "Milliy egri chiziqlar integratsiyasi interfeysi" %}</h5>
-            <p class="small text-muted col-md-8 mx-auto">
-                {% trans "Ilmiy tadqiqot ma'lumotlar bazasi to'liq shakllantirilgach, ushbu modulga R (gamlss paketi) yoki Python (statsmodels) orqali hisoblangan L, M, S smoothing parametrlari ulanadi va JSST egri chiziqlari bilan parallel ravishda vizual taqqoslanadi." %}
-            </p>
-            <button class="btn btn-sm btn-outline-primary rounded-pill px-4" disabled>
-                <i class="bi bi-arrow-repeat me-1"></i> {% trans "Milliy modelni qayta hisoblash (Kutilmoqda)" %}
-            </button>
+    <div class="card-body p-4">
+        <div style="height: 320px;">
+            <canvas id="dualCurveChart"></canvas>
+        </div>
+        <div class="p-3 bg-light rounded-3 small text-muted mt-3">
+            <i class="bi bi-info-circle me-1 text-primary"></i>
+            {% trans "Eslatma: Milliy egri chiziqlar to'liq tasdiqlangach (Peer-Review / Official), O'zbekiston bolalari uchun milliy P50, P3, P97 egri chiziqlari to'liq chiziladi va JSST standartlari bilan taqqoslanadi." %}
         </div>
     </div>
 </div>
 {% endblock %}
 
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const ctx = document.getElementById('dualCurveChart').getContext('2d');
+    const dualData = {{ dual_data_json|safe }};
+
+    const labels = dualData.map(d => `${d.age_years}y`);
+    const whoP50 = dualData.map(d => d.who_p50);
+    const natP50 = dualData.map(d => d.national_p50);
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "{% trans "JSST (WHO 2007) Mediana (P50)" %}",
+                    data: whoP50,
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 2.5,
+                    pointRadius: 0,
+                    tension: 0.2
+                },
+                {
+                    label: "{% trans "O'zbekiston Milliy Me'yori (P50 Scaffold)" %}",
+                    data: natP50,
+                    borderColor: '#2563EB',
+                    borderDash: [6, 4],
+                    borderWidth: 2.5,
+                    pointRadius: 0,
+                    tension: 0.2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top', align: 'end' },
+                tooltip: {
+                    callbacks: {
+                        label: function(c) {
+                            return `${c.dataset.label}: ${c.parsed.y ? c.parsed.y : "{% trans "Kutilmoqda" %}"}`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: { display: true, text: "{% trans "Yosh (yillarda)" %}" },
+                    ticks: { maxTicksLimit: 12 }
+                },
+                y: {
+                    title: { display: true, text: "{% trans "Mediana qiymati (M)" %}" }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

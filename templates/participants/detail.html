@@ -13,6 +13,9 @@
         </ol>
     </nav>
     <div class="d-flex gap-2">
+        <a href="{% url 'reports:export_participant_pdf' participant.pk %}" class="btn btn-outline-danger rounded-pill px-3 shadow-sm" target="_blank">
+            <i class="bi bi-file-earmark-pdf me-1"></i> {% trans "PDF hisobot" %}
+        </a>
         <a href="{% url 'participants:visit_create' participant.pk %}" class="btn btn-success rounded-pill px-3 shadow-sm">
             <i class="bi bi-calendar-plus me-1"></i> {% trans "Yangi tashrif qo'shish" %}
         </a>

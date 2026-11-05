@@ -1,0 +1,70 @@
+# Uzbek translation for ANTHRO-MONITOR.
+msgid ""
+msgstr ""
+"Project-Id-Version: ANTHRO-MONITOR 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-05 20:00+0500\n"
+"PO-Revision-Date: 2026-11-05 20:00+0500\n"
+"Last-Translator: Anthro-Monitor Team\n"
+"Language-Team: Uzbek (Latin)\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boshqaruv paneli"
+msgstr "Boshqaruv paneli"
+
+msgid "O'quvchilar bazasi"
+msgstr "O'quvchilar bazasi"
+
+msgid "Antropometrik o'lchovlar"
+msgstr "Antropometrik o'lchovlar"
+
+msgid "Avtomatik hisoblash"
+msgstr "Avtomatik hisoblash"
+
+msgid "Me'yorlar bazasi"
+msgstr "Me'yorlar bazasi"
+
+msgid "Statistik tahlil"
+msgstr "Statistik tahlil"
+
+msgid "Dinamik monitoring"
+msgstr "Dinamik monitoring"
+
+msgid "Demografik ma'lumotlar"
+msgstr "Demografik ma'lumotlar"
+
+msgid "Tekshirish usullari"
+msgstr "Tekshirish usullari"
+
+msgid "Qo'shimcha ma'lumotlar"
+msgstr "Qo'shimcha ma'lumotlar"
+
+msgid "Tizim sozlamalari"
+msgstr "Tizim sozlamalari"
+
+msgid "Ma'lumotlar xavfsizligi"
+msgstr "Ma'lumotlar xavfsizligi"
+
+msgid "Ilmiy hisobotlar"
+msgstr "Ilmiy hisobotlar"
+
+msgid "Jami o'quvchilar"
+msgstr "Jami o'quvchilar"
+
+msgid "Qamrab olingan hududlar"
+msgstr "Qamrab olingan hududlar"
+
+msgid "Tashriflar soni"
+msgstr "Tashriflar soni"
+
+msgid "Tadqiqotchilar"
+msgstr "Tadqiqotchilar"
+
+msgid "Tizimga kirish"
+msgstr "Tizimga kirish"
+
+msgid "Tizimdan chiqish"
+msgstr "Tizimdan chiqish"

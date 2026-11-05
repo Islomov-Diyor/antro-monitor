@@ -1,0 +1,82 @@
+# Russian translation for ANTHRO-MONITOR.
+msgid ""
+msgstr ""
+"Project-Id-Version: ANTHRO-MONITOR 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-05 20:00+0500\n"
+"PO-Revision-Date: 2026-11-05 20:00+0500\n"
+"Last-Translator: Anthro-Monitor Team\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boshqaruv paneli"
+msgstr "Панель управления"
+
+msgid "O'quvchilar bazasi"
+msgstr "Реестр учащихся"
+
+msgid "Antropometrik o'lchovlar"
+msgstr "Антропометрические измерения"
+
+msgid "Avtomatik hisoblash"
+msgstr "Автоматический расчет"
+
+msgid "Me'yorlar bazasi"
+msgstr "База нормативов"
+
+msgid "Statistik tahlil"
+msgstr "Статистический анализ"
+
+msgid "Dinamik monitoring"
+msgstr "Динамический мониторинг"
+
+msgid "Demografik ma'lumotlar"
+msgstr "Демографические данные"
+
+msgid "Tekshirish usullari"
+msgstr "Методики и протоколы"
+
+msgid "Qo'shimcha ma'lumotlar"
+msgstr "Дополнительные данные"
+
+msgid "Tizim sozlamalari"
+msgstr "Настройки системы"
+
+msgid "Ma'lumotlar xavfsizligi"
+msgstr "Безопасность данных"
+
+msgid "Ilmiy hisobotlar"
+msgstr "Научные отчеты"
+
+msgid "Jami o'quvchilar"
+msgstr "Всего учащихся"
+
+msgid "Qamrab olingan hududlar"
+msgstr "Охваченные регионы"
+
+msgid "Tashriflar soni"
+msgstr "Количество визитов"
+
+msgid "Tadqiqotchilar"
+msgstr "Исследователи"
+
+msgid "Tizimga kirish"
+msgstr "Вход в систему"
+
+msgid "Tizimdan chiqish"
+msgstr "Выход из системы"
+
+msgid "Yangi o'quvchi qo'shish"
+msgstr "Добавить учащегося"
+
+msgid "O'g'il bolalar"
+msgstr "Мальчики"
+
+msgid "Qiz bolalar"
+msgstr "Девочки"
+
+msgid "Eksport"
+msgstr "Экспорт"

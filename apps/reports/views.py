@@ -110,3 +110,30 @@ def export_csv_view(request):
 
     return response
 
+@login_required
+def export_participant_pdf_view(request, participant_id):
+    from django.shortcuts import get_object_or_404
+    from .pdf_generator import generate_participant_pdf
+
+    participant = get_object_or_404(
+        Participant.objects.select_related('school__district__region'),
+        pk=participant_id
+    )
+
+    pdf_buffer = generate_participant_pdf(participant)
+
+    # Log audit event
+    AuditLog.objects.create(
+        user=request.user,
+        action=AuditAction.EXPORT,
+        model_name='IndividualParticipantPDF',
+        object_id=str(participant.pk),
+        object_repr=f"Individual Anthropometric PDF ({participant.study_code})",
+        changes={'format': 'pdf'}
+    )
+
+    filename = f"ANTHRO_REPORT_{participant.study_code}_{datetime.now().strftime('%Y%m%d')}.pdf"
+    response = HttpResponse(pdf_buffer.getvalue(), content_type='application/pdf')
+    response['Content-Disposition'] = f'inline; filename="{filename}"'
+    return response
+

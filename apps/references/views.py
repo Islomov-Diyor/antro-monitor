@@ -1,6 +1,9 @@
+import json
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from .models import WhoReferenceLms, NationalReferenceCurve, ResearchProtocol, IndicatorChoices
+from .services import NationalReferenceService
+from apps.geography.models import Region
 
 @login_required
 def who_reference_list_view(request):
@@ -30,12 +33,35 @@ def national_reference_scaffold_view(request):
     sample version, model (LMS / GAMLSS / quantile regression), percentile levels.
     Shows banner: 'Requires sufficient sample; preliminary reference'
     """
+    indicator = request.GET.get('indicator', IndicatorChoices.HEIGHT_FOR_AGE)
+    sex = request.GET.get('sex', 'M')
+    region_id = request.GET.get('region', '')
+    
     protocols = ResearchProtocol.objects.all()
-    national_curves = NationalReferenceCurve.objects.all().order_by('age_months')[:50]
+    regions = Region.objects.all()
+    national_curves = NationalReferenceCurve.objects.filter(
+        indicator=indicator, sex=sex
+    ).order_by('age_months')[:50]
+
+    # Sample sufficiency evaluation
+    sample_eval = NationalReferenceService.evaluate_sample_readiness(
+        indicator=indicator,
+        sex=sex,
+        region_id=int(region_id) if region_id else None
+    )
+
+    # Dual curve comparison data (WHO vs National)
+    dual_data = NationalReferenceService.get_dual_curve_comparison(indicator, sex)
 
     return render(request, 'references/national_scaffold.html', {
         'protocols': protocols,
+        'regions': regions,
+        'selected_region': region_id,
+        'selected_indicator': indicator,
+        'selected_sex': sex,
+        'indicators': IndicatorChoices.choices,
         'national_curves': national_curves,
         'has_curves': national_curves.exists(),
+        'sample_eval': sample_eval,
+        'dual_data_json': json.dumps(dual_data),
     })
-
