@@ -132,3 +132,29 @@ def test_longitudinal_mixedlm_execution():
     assert mixedlm_res['num_subjects'] == 8
     assert len(mixedlm_res['fixed_effects']) >= 2
     assert mixedlm_res['icc'] >= 0.0
+
+
+def test_pearson_and_spearman_correlation():
+    """Validates calculation of Pearson r and Spearman rho correlations."""
+    x = pd.Series([7.0, 8.0, 9.0, 10.0, 11.0, 12.0])
+    y = pd.Series([120.0, 126.0, 131.0, 137.0, 143.0, 149.0])
+    corr = BiostatisticsEngine.calculate_correlation(x, y)
+    assert corr is not None
+    assert corr['n'] == 6
+    assert corr['pearson_r'] > 0.99
+    assert corr['spearman_rho'] > 0.99
+    assert corr['pearson_sig'] is True
+
+
+def test_chi_square_contingency():
+    """Validates Chi-Square test of independence."""
+    table = pd.DataFrame([
+        [20, 30],
+        [30, 20]
+    ])
+    res = BiostatisticsEngine.test_chi_square(table)
+    assert res is not None
+    assert 'chi2' in res
+    assert 'p_value' in res
+    assert res['dof'] == 1
+

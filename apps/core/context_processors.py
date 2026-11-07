@@ -84,7 +84,7 @@ def global_context(request):
             'icon': 'bi-patch-check-fill',
             'border_color': '#0D9488', # Teal
             'bg_light': '#F0FDFA',
-            'url_name': 'measurements:list',
+            'url_name': 'references:protocols',
         },
         {
             'id': 9,
@@ -94,7 +94,7 @@ def global_context(request):
             'icon': 'bi-file-earmark-medical-fill',
             'border_color': '#EA580C', # Deep Orange
             'bg_light': '#FFF7ED',
-            'url_name': 'references:national_scaffold',
+            'url_name': 'participants:additional_data',
         },
         {
             'id': 10,

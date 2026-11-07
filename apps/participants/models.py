@@ -92,3 +92,66 @@ class StudyVisit(models.Model):
     def __str__(self):
         return f"{self.participant.study_code} - Tashrif #{self.visit_number} ({self.visit_date})"
 
+
+class PhysicalActivityLevel(models.TextChoices):
+    LOW = 'LOW', _('Kam harakat (<3 soat/hafta)')
+    MODERATE = 'MODERATE', _("O'rtacha faol (3-6 soat/hafta)")
+    HIGH = 'HIGH', _('Yuqori faol (>6 soat/hafta, sport seksiyalari)')
+
+
+class AdditionalResearchData(models.Model):
+    """
+    Module 9: Additional research data collected per visit
+    (Physical activity, screen time, sports, sleep, dietary notes).
+    """
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    visit = models.OneToOneField(
+        StudyVisit,
+        on_delete=models.CASCADE,
+        related_name='additional_data',
+        verbose_name=_('Tadqiqot tashrifi')
+    )
+    physical_activity_level = models.CharField(
+        max_length=20,
+        choices=PhysicalActivityLevel.choices,
+        default=PhysicalActivityLevel.MODERATE,
+        verbose_name=_('Jismoniy faollik darajasi')
+    )
+    sports_hours_per_week = models.DecimalField(
+        max_digits=4,
+        decimal_places=1,
+        default=Decimal('3.0'),
+        verbose_name=_("Sport bilan shug'ullanish (soat/hafta)")
+    )
+    screen_time_hours_per_day = models.DecimalField(
+        max_digits=4,
+        decimal_places=1,
+        default=Decimal('2.5'),
+        verbose_name=_("Gadjet / ekran vaqti (soat/kun)")
+    )
+    sleep_hours_per_day = models.DecimalField(
+        max_digits=4,
+        decimal_places=1,
+        default=Decimal('8.5'),
+        verbose_name=_("Uyqu davomiyligi (soat/kun)")
+    )
+    dietary_notes = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name=_('Ovqatlanish odatlari')
+    )
+    chronic_conditions = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name=_('Surunkali kasalliklar / Anamnez')
+    )
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Qo'shimcha tadqiqot ma'lumotlari")
+        verbose_name_plural = _("Qo'shimcha tadqiqot ma'lumotlari")
+
+    def __str__(self):
+        return f"{self.visit.participant.study_code} v{self.visit.visit_number} - {self.get_physical_activity_level_display()}"
+
+

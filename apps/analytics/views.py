@@ -112,6 +112,20 @@ def cross_sectional_view(request):
     if len(df) >= 10:
         regression_result = BiostatisticsEngine.run_multiple_regression(df)
 
+    # 4. Pearson & Spearman Correlation (Selected indicator vs Age)
+    correlation_result = None
+    if len(df) >= 3:
+        correlation_result = BiostatisticsEngine.calculate_correlation(df['age_years_exact'], df['value'])
+
+    # 5. Chi-Square Test of Independence (Age brackets vs Residence)
+    chi_square_result = None
+    if len(df) >= 10:
+        contingency = pd.crosstab(df['age_bracket'], df['residence_label'])
+        chi_res = BiostatisticsEngine.test_chi_square(contingency)
+        if chi_res:
+            chi_res['table_html'] = contingency.to_html(classes="table table-sm table-bordered text-center align-middle mb-0")
+            chi_square_result = chi_res
+
     return render(request, 'analytics/cross_sectional.html', {
         'indicator_options': INDICATOR_OPTIONS,
         'selected_indicator': indicator,
@@ -130,6 +144,8 @@ def cross_sectional_view(request):
         'grouped_results': grouped_results,
         'hypothesis_result': hypothesis_result,
         'regression_result': regression_result,
+        'correlation_result': correlation_result,
+        'chi_square_result': chi_square_result,
         'chart_labels_json': json.dumps(chart_labels),
         'chart_means_json': json.dumps(chart_means),
         'chart_ci_lowers_json': json.dumps(chart_ci_lowers),

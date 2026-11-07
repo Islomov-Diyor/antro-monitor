@@ -6,8 +6,9 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy, reverse
 from django.contrib import messages
 from django.utils.translation import gettext_lazy as _
-from django.db.models import Q
-from .models import Participant, StudyVisit, ConsentStatus
+from django.db import models
+from django.db.models import Q, Avg
+from .models import Participant, StudyVisit, ConsentStatus, AdditionalResearchData, PhysicalActivityLevel
 from .forms import ParticipantForm, StudyVisitForm
 from apps.participants.identity.models import ParticipantIdentity
 from apps.geography.models import Region, District, School
@@ -218,4 +219,53 @@ class StudyVisitCreateView(LoginRequiredMixin, CreateView):
         ctx = super().get_context_data(**kwargs)
         ctx['participant'] = self.participant
         return ctx
+
+
+class AdditionalDataListView(LoginRequiredMixin, ListView):
+    model = AdditionalResearchData
+    template_name = 'participants/additional_data_list.html'
+    context_object_name = 'records'
+    paginate_by = 25
+
+    def get_queryset(self):
+        user = self.request.user
+        qs = AdditionalResearchData.objects.select_related(
+            'visit__participant__school__district__region'
+        ).order_by('-recorded_at')
+
+        if user.is_regional_operator and user.assigned_region_id:
+            qs = qs.filter(visit__participant__school__district__region_id=user.assigned_region_id)
+
+        activity = self.request.GET.get('activity')
+        if activity:
+            qs = qs.filter(physical_activity_level=activity)
+
+        q = self.request.GET.get('q', '').strip()
+        if q:
+            qs = qs.filter(visit__participant__study_code__icontains=q)
+
+        return qs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        all_recs = self.get_queryset()
+        
+        # Summary statistics
+        if all_recs.exists():
+            avg_sport = all_recs.aggregate(models.Avg('sports_hours_per_week'))['sports_hours_per_week__avg'] or 0
+            avg_screen = all_recs.aggregate(models.Avg('screen_time_hours_per_day'))['screen_time_hours_per_day__avg'] or 0
+            avg_sleep = all_recs.aggregate(models.Avg('sleep_hours_per_day'))['sleep_hours_per_day__avg'] or 0
+            ctx['avg_sport'] = round(float(avg_sport), 1)
+            ctx['avg_screen'] = round(float(avg_screen), 1)
+            ctx['avg_sleep'] = round(float(avg_sleep), 1)
+        else:
+            ctx['avg_sport'] = 0
+            ctx['avg_screen'] = 0
+            ctx['avg_sleep'] = 0
+
+        ctx['activity_choices'] = PhysicalActivityLevel.choices
+        ctx['selected_activity'] = self.request.GET.get('activity', '')
+        ctx['q'] = self.request.GET.get('q', '')
+        return ctx
+
 

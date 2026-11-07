@@ -23,6 +23,10 @@ class AuditMiddleware:
             ip = request.META.get('REMOTE_ADDR')
         _thread_locals.ip = ip
 
-        response = self.get_response(request)
-        return response
+        try:
+            response = self.get_response(request)
+            return response
+        finally:
+            _thread_locals.user = None
+            _thread_locals.ip = None
 

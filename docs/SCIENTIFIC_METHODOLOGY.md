@@ -120,3 +120,4 @@ $$Y_{ij} = \beta_0 + \beta_1 \cdot \text{Age}_{ij} + \beta_2 \cdot \text{Sex}_i 
 - $u_i \sim \mathcal{N}(0, \sigma^2_u)$ &mdash; Bolaning individual boshlang'ich o'sish farqi (Random Intercept);
 - $\epsilon_{ij} \sim \mathcal{N}(0, \sigma^2_\epsilon)$ &mdash; Qoldiq xatolik (Residual Variance);
 - $\text{ICC} = \frac{\sigma^2_u}{\sigma^2_u + \sigma^2_\epsilon}$ &mdash; O'quvchi ichki korrelyatsiya koeffitsiyenti (Intraclass Correlation).
+

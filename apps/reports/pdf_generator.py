@@ -229,3 +229,4 @@ def generate_participant_pdf(participant: Participant) -> io.BytesIO:
     doc.build(story)
     buffer.seek(0)
     return buffer
+

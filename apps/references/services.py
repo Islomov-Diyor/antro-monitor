@@ -112,3 +112,4 @@ class NationalReferenceService:
             })
 
         return comparison
+

@@ -68,3 +68,4 @@ msgstr "Tizimga kirish"
 
 msgid "Tizimdan chiqish"
 msgstr "Tizimdan chiqish"
+

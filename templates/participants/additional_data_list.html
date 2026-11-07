@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Qo'shimcha tadqiqot ma'lumotlari" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1 small">
+                <li class="breadcrumb-item"><a href="{% url 'core:dashboard' %}">{% trans "Boshqaruv" %}</a></li>
+                <li class="breadcrumb-item active">{% trans "Qo'shimcha ma'lumotlar" %}</li>
+            </ol>
+        </nav>
+        <h3 class="fw-bold mb-0">{% trans "Qo'shimcha tadqiqot omillari (Modul 9)" %}</h3>
+        <p class="text-muted small mb-0">{% trans "O'quvchilarning jismoniy faolligi, sport, gadjet vaqti va uyqu rejimi tahlili" %}</p>
+    </div>
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-primary bg-opacity-10 border-start border-primary border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold">{% trans "O'rtacha sport mashg'uloti" %}</div>
+                    <h3 class="fw-bold text-primary mb-0">{{ avg_sport }} <small class="fs-6 text-muted">{% trans "soat/hafta" %}</small></h3>
+                </div>
+                <div class="fs-1 text-primary"><i class="bi bi-bicycle"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-warning bg-opacity-10 border-start border-warning border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold">{% trans "O'rtacha gadjet/ekran vaqti" %}</div>
+                    <h3 class="fw-bold text-warning mb-0">{{ avg_screen }} <small class="fs-6 text-muted">{% trans "soat/kun" %}</small></h3>
+                </div>
+                <div class="fs-1 text-warning"><i class="bi bi-display"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-success bg-opacity-10 border-start border-success border-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-muted small fw-semibold">{% trans "O'rtacha uyqu davomiyligi" %}</div>
+                    <h3 class="fw-bold text-success mb-0">{{ avg_sleep }} <small class="fs-6 text-muted">{% trans "soat/kun" %}</small></h3>
+                </div>
+                <div class="fs-1 text-success"><i class="bi bi-moon-stars-fill"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-3">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="q" value="{{ q }}" class="form-control border-start-0" placeholder="{% trans "Ishtirokchi kodi (AM-XXXXXX)..." %}">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select name="activity" class="form-select">
+                    <option value="">-- {% trans "Barcha faollik darajalari" %} --</option>
+                    {% for code, label in activity_choices %}
+                        <option value="{{ code }}" {% if selected_activity == code %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                    <i class="bi bi-funnel-fill me-1"></i> {% trans "Filtrlash" %}
+                </button>
+                <a href="{% url 'participants:additional_data' %}" class="btn btn-outline-secondary rounded-pill px-3">
+                    {% trans "Tozalash" %}
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Table Card -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-0">{% trans "Anketa va anamnez ma'lumotlari ro'yxati" %}</h5>
+        <span class="badge bg-secondary rounded-pill">{{ paginator.count }} {% trans "ta qayd" %}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>{% trans "Ishtirokchi" %}</th>
+                    <th>{% trans "Tashrif" %}</th>
+                    <th>{% trans "Hudud / Maktab" %}</th>
+                    <th>{% trans "Jismoniy faollik" %}</th>
+                    <th>{% trans "Sport (soat/hafta)" %}</th>
+                    <th>{% trans "Ekran (soat/kun)" %}</th>
+                    <th>{% trans "Uyqu (soat/kun)" %}</th>
+                    <th>{% trans "Ovqatlanish / Anamnez" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rec in records %}
+                <tr>
+                    <td>
+                        <a href="{% url 'participants:detail' rec.visit.participant.pk %}" class="fw-bold text-decoration-none">
+                            <code>{{ rec.visit.participant.study_code }}</code>
+                        </a>
+                        <span class="badge {% if rec.visit.participant.sex == 'M' %}bg-info text-dark{% else %}bg-danger text-white{% endif %} ms-1 rounded-pill">
+                            {{ rec.visit.participant.get_sex_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge bg-light text-dark border">#{{ rec.visit.visit_number }}</span>
+                        <small class="text-muted ms-1">{{ rec.visit.visit_date|date:"d.m.Y" }}</small>
+                    </td>
+                    <td>
+                        <div class="fw-semibold small">{{ rec.visit.participant.school.district.region.name_uz }}</div>
+                        <small class="text-muted">{{ rec.visit.participant.school.name }}</small>
+                    </td>
+                    <td>
+                        {% if rec.physical_activity_level == 'HIGH' %}
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">
+                                <i class="bi bi-fire me-1"></i> {{ rec.get_physical_activity_level_display }}
+                            </span>
+                        {% elif rec.physical_activity_level == 'MODERATE' %}
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">
+                                <i class="bi bi-activity me-1"></i> {{ rec.get_physical_activity_level_display }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill">
+                                <i class="bi bi-dash-circle me-1"></i> {{ rec.get_physical_activity_level_display }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-bold">{{ rec.sports_hours_per_week }}</td>
+                    <td>{{ rec.screen_time_hours_per_day }}</td>
+                    <td>{{ rec.sleep_hours_per_day }}</td>
+                    <td class="small">
+                        {% if rec.dietary_notes %}
+                            <div><i class="bi bi-cup-hot text-muted me-1"></i>{{ rec.dietary_notes }}</div>
+                        {% endif %}
+                        {% if rec.chronic_conditions %}
+                            <div class="text-muted"><i class="bi bi-clipboard2-pulse text-muted me-1"></i>{{ rec.chronic_conditions }}</div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        {% trans "Qo'shimcha ma'lumotlar topilmadi." %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if is_paginated %}
+    <div class="card-footer bg-white border-0 py-3">
+        <ul class="pagination pagination-sm justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "Oldingi" %}</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "Keyingi" %}</a></li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

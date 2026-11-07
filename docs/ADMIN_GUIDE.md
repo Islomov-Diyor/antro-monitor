@@ -74,3 +74,4 @@ Zaxira fayllari `backups/` papkasida vaqt tamg'asi bilan saqlanadi (masalan, `an
 - `SECURE_CONTENT_TYPE_NOSNIFF = True` (MIME sniffing himoyasi)
 - `SECURE_HSTS_SECONDS = 31536000` (HTTPS Strict Transport Security)
 - Parol talablari: kamida 8 belgi, raqamlar, murakkablik tekshiruvi.
+

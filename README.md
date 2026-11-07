@@ -142,3 +142,4 @@ Backups are archived in `backups/`.
 - [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md): Field Researcher and Operator manual.
 - [`docs/ADMIN_GUIDE.md`](docs/ADMIN_GUIDE.md): Administrator and security guide.
 - [`docs/SCIENTIFIC_METHODOLOGY.md`](docs/SCIENTIFIC_METHODOLOGY.md): Biostatistical formulations, LMS tail adjustments, and MixedLM clustering specifications.
+

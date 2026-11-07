@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from apps.geography.models import Region, District, School, ResidenceType
-from apps.participants.models import Participant, StudyVisit, ConsentStatus, StudyType, SexChoices
+from apps.participants.models import Participant, StudyVisit, ConsentStatus, StudyType, SexChoices, AdditionalResearchData, PhysicalActivityLevel
 from apps.participants.identity.models import ParticipantIdentity
 from apps.measurements.models import MeasurementType, MeasurementCategory, Instrument, AnthropometricValue, QualityStatus
 from apps.calculations.calculator import ScientificCalculationService
@@ -295,6 +295,20 @@ class Command(BaseCommand):
             # Compute visit 1
             ScientificCalculationService.calculate_for_visit(visit1)
 
+            # Additional Research Data (Module 9)
+            activity_level = random.choice([PhysicalActivityLevel.LOW, PhysicalActivityLevel.MODERATE, PhysicalActivityLevel.HIGH])
+            AdditionalResearchData.objects.update_or_create(
+                visit=visit1,
+                defaults={
+                    'physical_activity_level': activity_level,
+                    'sports_hours_per_week': Decimal(str(random.choice([1.5, 3.0, 4.5, 6.0, 8.0]))),
+                    'screen_time_hours_per_day': Decimal(str(random.choice([1.5, 2.0, 3.0, 4.0, 5.0]))),
+                    'sleep_hours_per_day': Decimal(str(random.choice([7.5, 8.0, 8.5, 9.0, 9.5]))),
+                    'dietary_notes': "DEMO: Me'yoriy maktab tushliklari",
+                    'chronic_conditions': "Anamnezda og'ir surunkali kasalliklar yo'q"
+                }
+            )
+
             # Visit 2 (Longitudinal follow-up for 1/3 of cohort)
             if participant.study_type in [StudyType.LONGITUDINAL, StudyType.BOTH]:
                 v2_date = date(2026, 9, 20)
@@ -336,4 +350,16 @@ class Command(BaseCommand):
 
                 # Compute visit 2 (will compute height velocity between V1 and V2!)
                 ScientificCalculationService.calculate_for_visit(visit2)
+
+                AdditionalResearchData.objects.update_or_create(
+                    visit=visit2,
+                    defaults={
+                        'physical_activity_level': activity_level,
+                        'sports_hours_per_week': Decimal(str(random.choice([2.0, 3.5, 5.0, 6.5]))),
+                        'screen_time_hours_per_day': Decimal(str(random.choice([2.0, 2.5, 3.5]))),
+                        'sleep_hours_per_day': Decimal(str(random.choice([8.0, 8.5, 9.0]))),
+                        'dietary_notes': "DEMO: Dinamik kuzatuv davrida turg'un ratsion",
+                        'chronic_conditions': "Yo'q"
+                    }
+                )
 

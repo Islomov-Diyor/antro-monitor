@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from .models import WhoReferenceLms, NationalReferenceCurve, ResearchProtocol, IndicatorChoices
 from .services import NationalReferenceService
 from apps.geography.models import Region
+from apps.measurements.models import Instrument, MeasurementType
 
 @login_required
 def who_reference_list_view(request):
@@ -65,3 +66,21 @@ def national_reference_scaffold_view(request):
         'sample_eval': sample_eval,
         'dual_data_json': json.dumps(dual_data),
     })
+
+
+@login_required
+def protocols_view(request):
+    """
+    Module 8: Tekshirish usullari – Measurement protocols, instruments, calibration, QC.
+    SOPs, instrument calibration tracking, tolerance limits, and replicate rules.
+    """
+    protocols = ResearchProtocol.objects.all().order_by('-approval_date')
+    instruments = Instrument.objects.all().order_by('name')
+    measurement_types = MeasurementType.objects.filter(is_active=True).order_by('display_order')
+
+    return render(request, 'references/protocols.html', {
+        'protocols': protocols,
+        'instruments': instruments,
+        'measurement_types': measurement_types,
+    })
+

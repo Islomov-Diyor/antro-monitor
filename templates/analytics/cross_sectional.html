@@ -292,6 +292,71 @@
         </div>
     </div>
 {% endif %}
+
+<!-- Correlation & Chi-Square Contingency Analysis -->
+<div class="row g-4 mb-5">
+    {% if correlation_result %}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white py-3 px-4 border-bottom">
+                    <h6 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-arrows-angle-expand text-success me-2"></i>
+                        {% trans "Korrelyatsion tahlil (Yosh va tanlangan ko'rsatkich)" %}
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row text-center mb-3">
+                        <div class="col-6 border-end">
+                            <div class="text-muted small">Pirson (Pearson r)</div>
+                            <h3 class="fw-bold text-primary mb-0">{{ correlation_result.pearson_r }}</h3>
+                            <span class="badge {% if correlation_result.pearson_sig %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-muted{% endif %} mt-1">
+                                p = {{ correlation_result.pearson_p }}
+                            </span>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-muted small">Spirmen (Spearman &rho;)</div>
+                            <h3 class="fw-bold text-info mb-0">{{ correlation_result.spearman_rho }}</h3>
+                            <span class="badge {% if correlation_result.spearman_sig %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-muted{% endif %} mt-1">
+                                p = {{ correlation_result.spearman_p }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="alert alert-light border small text-muted mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        {% trans "Tanlanma hajmi: N = " %}{{ correlation_result.n }}. {% trans "Ikkala ko'rsatkich o'rtasidagi chiziqli (Pearson) va monoton (Spearman) bog'liqlik darajasi." %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if chi_square_result %}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-grid-3x3 text-warning me-2"></i>
+                        {% trans "Xi-kvadrat (&chi;²) bog'liqlik testi (Kategoriya tahlili)" %}
+                    </h6>
+                    <span class="badge bg-light text-dark border">&chi;² = {{ chi_square_result.chi2 }} (df={{ chi_square_result.dof }})</span>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        {{ chi_square_result.table_html|safe }}
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="small text-muted">{% trans "P-qiymat" %}: <strong>p = {{ chi_square_result.p_value }}</strong></span>
+                        {% if chi_square_result.is_significant %}
+                            <span class="badge bg-danger-subtle text-danger border">{% trans "Bog'liqlik mavjud (p < 0.05)" %}</span>
+                        {% else %}
+                            <span class="badge bg-success-subtle text-success border">{% trans "Mustaqil taqsimot (p >= 0.05)" %}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
 {% endblock %}
 
 {% block extra_js %}

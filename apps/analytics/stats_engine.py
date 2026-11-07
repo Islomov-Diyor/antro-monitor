@@ -231,6 +231,47 @@ class BiostatisticsEngine:
         }
 
     @staticmethod
+    def calculate_correlation(series1: pd.Series, series2: pd.Series):
+        """
+        Calculates Pearson and Spearman rank correlation between two quantitative variables.
+        """
+        clean_df = pd.DataFrame({'x': series1, 'y': series2}).dropna().astype(float)
+        if len(clean_df) < 3:
+            return None
+
+        r_p, p_val_p = stats.pearsonr(clean_df['x'], clean_df['y'])
+        r_s, p_val_s = stats.spearmanr(clean_df['x'], clean_df['y'])
+
+        return {
+            'n': len(clean_df),
+            'pearson_r': round(float(r_p), 3),
+            'pearson_p': round(float(p_val_p), 4),
+            'pearson_sig': bool(p_val_p < 0.05),
+            'spearman_rho': round(float(r_s), 3),
+            'spearman_p': round(float(p_val_s), 4),
+            'spearman_sig': bool(p_val_s < 0.05),
+        }
+
+    @staticmethod
+    def test_chi_square(contingency_table):
+        """
+        Chi-Square test of independence for categorical variables.
+        """
+        try:
+            ct = pd.DataFrame(contingency_table)
+            if ct.shape[0] < 2 or ct.shape[1] < 2:
+                return None
+            chi2, p, dof, _ = stats.chi2_contingency(ct)
+            return {
+                'chi2': round(float(chi2), 3),
+                'p_value': round(float(p), 4),
+                'dof': int(dof),
+                'is_significant': bool(p < 0.05)
+            }
+        except Exception:
+            return None
+
+    @staticmethod
     def run_multiple_regression(df: pd.DataFrame):
         """
         Multiple linear regression:

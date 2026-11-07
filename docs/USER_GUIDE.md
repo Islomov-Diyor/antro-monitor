@@ -74,3 +74,4 @@ Saqlangandan so'ng, tizim avtomatik ravishda quyidagilarni hisoblaydi:
    - Barcha tashriflar bo'yicha dinamik o'zgarishlar jadvali
    - JSST toifalari bo'yicha antropometrik baholash
    - Tadqiqotchi va Ilmiy rahbarning imzo joyi.
+
