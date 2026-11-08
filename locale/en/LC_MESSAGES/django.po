@@ -81,3 +81,82 @@ msgstr "Girls"
 msgid "Eksport"
 msgstr "Export"
 
+msgid "Somatometrik monitoring"
+msgstr "Somatometric monitoring"
+
+msgid "Ilmiy tizim"
+msgstr "Scientific platform"
+
+msgid "Yopiq ilmiy platforma"
+msgstr "Restricted scientific platform"
+
+msgid "Foydalanuvchi nomi:"
+msgstr "Username:"
+
+msgid "Maxfiy parol:"
+msgstr "Password:"
+
+msgid "Tizim faqat tasdiqlangan ilmiy xodimlar va tadqiqotchilar uchun mo'ljallangan. Kirish ma'lumotlarini olish uchun mas'ul administratorga murojaat qiling."
+msgstr "The platform is restricted exclusively to authorized researchers. Please contact system administrator for access."
+
+msgid "SOMATOMETRIK MONITORING PLATFORMASI"
+msgstr "SOMATOMETRIC MONITORING PLATFORM"
+
+msgid "SOMATOMETRIK MONITORING VA BAHOLASH"
+msgstr "SOMATOMETRIC MONITORING AND ASSESSMENT"
+
+msgid "Anonimlashtirilgan kodlar"
+msgstr "Anonymized IDs"
+
+msgid "O'g'il bola"
+msgstr "Boy"
+
+msgid "Qiz bola"
+msgstr "Girl"
+
+msgid "Bosh administrator"
+msgstr "Super Administrator"
+
+msgid "Ilmiy rahbar"
+msgstr "Scientific Supervisor"
+
+msgid "Tadqiqotchi"
+msgstr "Researcher"
+
+msgid "Hududiy operator"
+msgstr "Regional Operator"
+
+msgid "Biostatistik"
+msgstr "Statistician"
+
+msgid "Kutilmoqda"
+msgstr "Pending"
+
+msgid "Tasdiqlangan"
+msgstr "Confirmed"
+
+msgid "Bekor qilingan"
+msgstr "Revoked"
+
+msgid "Kesimli tadqiqot"
+msgstr "Cross-sectional study"
+
+msgid "Dinamik tadqiqot"
+msgstr "Longitudinal study"
+
+msgid "Aralash tadqiqot"
+msgstr "Combined study"
+
+msgid "Shahar"
+msgstr "Urban"
+
+msgid "Qishloq"
+msgstr "Rural"
+
+msgid "Shahar joylari"
+msgstr "Urban areas"
+
+msgid "Qishloq joylari"
+msgstr "Rural areas"
+
+

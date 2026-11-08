@@ -11,7 +11,7 @@
       "height_cm": 138.44,
       "expected_z": 0.0,
       "expected_percentile": 50.0,
-      "expected_classification": "Me'yor (Normal)"
+      "expected_classification": "Me'yoriy bo'y"
     },
     {
       "description": "Girl aged 10 years (120 months) with stunted height (Z < -2)",
@@ -22,7 +22,7 @@
       "S": 0.045,
       "height_cm": 124.0,
       "expected_z": -2.341,
-      "expected_classification": "Past bo'ylilik (Stunting)"
+      "expected_classification": "Past bo'ylilik"
     }
   ],
   "bmi_for_age": [
@@ -36,7 +36,7 @@
       "bmi": 17.80,
       "expected_z": 0.0,
       "expected_percentile": 50.0,
-      "expected_classification": "Me'yor (Normal)"
+      "expected_classification": "Me'yoriy vazn"
     },
     {
       "description": "Extreme obesity tail test (Z > 3 with WHO restricted extrapolation)",
@@ -48,7 +48,7 @@
       "bmi": 32.5,
       "apply_tail_adjustment": true,
       "expected_z_min": 3.0,
-      "expected_classification": "Semizlik (Obesity)"
+      "expected_classification": "Semizlik"
     }
   ],
   "logarithmic_case_L_zero": {

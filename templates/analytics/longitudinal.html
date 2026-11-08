@@ -12,7 +12,7 @@
                 <li class="breadcrumb-item active">{% trans "Dinamik monitoring" %}</li>
             </ol>
         </nav>
-        <h3 class="fw-bold mb-0">{% trans "Dinamik (Longitudinal) O'sish Monitoringi va Mixed-Effects Modellari" %}</h3>
+        <h3 class="fw-bold mb-0">{% trans "Dinamik o'sish monitoringi va aralash effektlar modeli" %}</h3>
     </div>
     <div>
         <a href="{% url 'reports:export_excel' %}" class="btn btn-outline-success rounded-pill px-3 shadow-sm">
@@ -25,8 +25,8 @@
 <div class="scientific-notice mb-4 d-flex align-items-center gap-3">
     <i class="bi bi-activity fs-3 text-primary"></i>
     <div>
-        <strong>{% trans "Longitudinal metodologiya va klasterlanish:" %}</strong>
-        {% trans "Takroriy o'lchovlar o'tkazilgan tadqiqotlarda oddiy OLS regressiyasi subyektlararo korrelyatsiyani hisobga ololmaydi. Statsmodels MixedLM (Linear Mixed-Effects Models) bolalar ichki o'sish korrelyatsiyasini (random intercept) va maktab klasterlarini to'liq modellashtiradi." %}
+        <strong>{% trans "Dinamik metodologiya va klasterlanish:" %}</strong>
+        {% trans "Takroriy o'lchovlar o'tkazilgan tadqiqotlarda oddiy OLS regressiyasi subyektlararo korrelyatsiyani hisobga ololmaydi. Aralash effektlar modeli (Linear Mixed-Effects Models) bolalar ichki o'sish korrelyatsiyasini (random intercept) va maktab klasterlarini to'liq modellashtiradi." %}
     </div>
 </div>
 
@@ -72,11 +72,11 @@
     <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
         <div>
             <h5 class="fw-bold mb-0 text-dark">
-                <i class="bi bi-graph-up text-primary me-2"></i>{% trans "Individual o'sish traektoriyalari (Spaghetti Plot)" %}
+                <i class="bi bi-graph-up text-primary me-2"></i>{% trans "Individual o'sish traektoriyalari" %}
             </h5>
             <span class="text-muted small">{% trans "Har bir chiziq bitta o'quvchining yosh bo'yicha dinamikasini aks ettiradi" %}</span>
         </div>
-        <span class="badge bg-light text-muted border">Chart.js Dynamic Trajectories</span>
+        <span class="badge bg-light text-muted border">{% trans "Dinamik traektoriyalar" %}</span>
     </div>
     <div class="card-body p-4">
         <div style="height: 350px;">
@@ -90,7 +90,7 @@
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
         <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
             <h5 class="fw-bold mb-0 text-dark">
-                <i class="bi bi-speedometer2 text-success me-2"></i>{% trans "Yillik bo'y o'sish tezligi (Annual Height Velocity, cm/yil)" %}
+                <i class="bi bi-speedometer2 text-success me-2"></i>{% trans "Yillik bo'y o'sish sur'ati (sm/yil)" %}
             </h5>
             <span class="badge bg-success-subtle text-success border">{% trans "Tashriflar oralig'idagi o'zgarish" %}</span>
         </div>
@@ -99,9 +99,9 @@
                 <thead>
                     <tr>
                         <th class="ps-4">{% trans "Yosh guruhi" %}</th>
-                        <th>{% trans "O'g'il bolalar tezligi (cm/yil)" %}</th>
+                        <th>{% trans "O'g'il bolalar sur'ati (sm/yil)" %}</th>
                         <th>{% trans "O'g'il bolalar (N)" %}</th>
-                        <th>{% trans "Qiz bolalar tezligi (cm/yil)" %}</th>
+                        <th>{% trans "Qiz bolalar sur'ati (sm/yil)" %}</th>
                         <th>{% trans "Qiz bolalar (N)" %}</th>
                     </tr>
                 </thead>
@@ -110,11 +110,11 @@
                         <tr>
                             <td class="ps-4 fw-bold text-dark">{{ row.age_bracket }}</td>
                             <td>
-                                <span class="fw-bold text-primary font-monospace">{{ row.boys_mean|default:"-" }}</span> cm/yil
+                                <span class="fw-bold text-primary font-monospace">{{ row.boys_mean|default:"-" }}</span> sm/yil
                             </td>
                             <td>{{ row.boys_n }}</td>
                             <td>
-                                <span class="fw-bold text-danger font-monospace">{{ row.girls_mean|default:"-" }}</span> cm/yil
+                                <span class="fw-bold text-danger font-monospace">{{ row.girls_mean|default:"-" }}</span> sm/yil
                             </td>
                             <td>{{ row.girls_n }}</td>
                         </tr>
@@ -131,9 +131,9 @@
         <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
             <div>
                 <h5 class="fw-bold mb-0 text-dark">
-                    <i class="bi bi-cpu text-primary me-2"></i>{% trans "Linear Mixed-Effects Model (statsmodels MixedLM)" %}
+                    <i class="bi bi-cpu text-primary me-2"></i>{% trans "Chiziqli aralash effektlar modeli" %}
                 </h5>
-                <span class="text-muted small">{% trans "Formula: Value ~ Age + Sex + (1 | Subject)" %}</span>
+                <span class="text-muted small">{% trans "Formula: Ko'rsatkich ~ Yosh + Jins + (1 | O'quvchi)" %}</span>
             </div>
             <div>
                 <span class="badge bg-primary-subtle text-primary border font-monospace px-3 py-2">
@@ -146,9 +146,9 @@
             <table class="table table-hover table-scientific align-middle mb-0">
                 <thead>
                     <tr>
-                        <th class="ps-4">{% trans "Fiksirlangan effektlar (Fixed Effects)" %}</th>
+                        <th class="ps-4">{% trans "Fiksirlangan parametrlar" %}</th>
                         <th>{% trans "Koeffitsiyent (&beta;)" %}</th>
-                        <th>{% trans "Standart xato (SE)" %}</th>
+                        <th>{% trans "Standart xatolik" %}</th>
                         <th>{% trans "z-statistika" %}</th>
                         <th>{% trans "p-qiymat" %}</th>
                         <th class="pe-4">{% trans "Ahamiyatlilik" %}</th>

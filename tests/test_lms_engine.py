@@ -54,17 +54,17 @@ def test_percentile_calculation():
     assert pytest.approx(calculate_percentile_from_z(-1.95996), 0.1) == 2.5
 
 def test_bmi_classifications():
-    assert classify_bmi_for_age(-3.5) == "O'ta ozg'inlik (Severe thinness)"
-    assert classify_bmi_for_age(-2.5) == "Ozg'inlik (Thinness)"
-    assert classify_bmi_for_age(0.0) == "Me'yor (Normal)"
-    assert classify_bmi_for_age(1.5) == "Ortiqcha vazn (Overweight)"
-    assert classify_bmi_for_age(2.5) == "Semizlik (Obesity)"
+    assert classify_bmi_for_age(-3.5) == "O'ta kuchli vazn tanqisligi"
+    assert classify_bmi_for_age(-2.5) == "Vazn tanqisligi"
+    assert classify_bmi_for_age(0.0) == "Me'yoriy vazn"
+    assert classify_bmi_for_age(1.5) == "Ortiqcha vazn"
+    assert classify_bmi_for_age(2.5) == "Semizlik"
 
 def test_height_classifications():
-    assert classify_height_for_age(-2.5) == "Past bo'ylilik (Stunting)"
-    assert classify_height_for_age(-1.5) == "O'rtacha past bo'y (Mild shortness)"
-    assert classify_height_for_age(0.5) == "Me'yor (Normal)"
-    assert classify_height_for_age(2.5) == "Baland bo'ylilik (Tall stature)"
+    assert classify_height_for_age(-2.5) == "Past bo'ylilik"
+    assert classify_height_for_age(-1.5) == "O'rtacha past bo'y"
+    assert classify_height_for_age(0.5) == "Me'yoriy bo'y"
+    assert classify_height_for_age(2.5) == "Baland bo'ylilik"
 
 def test_who_fixture_vectors(who_test_vectors):
     """Verifies calculation against the structured WHO test vector fixture."""

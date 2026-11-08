@@ -44,7 +44,7 @@
                             <th>{% trans "Kategoriya" %}</th>
                             <th>{% trans "Birlik" %}</th>
                             <th>{% trans "Aniqlik" %}</th>
-                            <th>{% trans "QC Maksimal farq (Tolerans)" %}</th>
+                            <th>{% trans "Ruxsat etilgan farq" %}</th>
                             <th class="pe-4">{% trans "Biologik ehtimolli oraliq" %}</th>
                         </tr>
                     </thead>
@@ -53,8 +53,9 @@
                             <tr>
                                 <td class="ps-4 text-muted">{{ t.display_order }}</td>
                                 <td>
-                                    <div class="fw-bold text-dark">{{ t.name_uz }}</div>
-                                    <div class="text-muted small">{{ t.name_en }} / {{ t.name_ru }}</div>
+                                    <div class="fw-bold text-dark">
+                                        {% if LANGUAGE_CODE == 'ru' %}{{ t.name_ru }}{% elif LANGUAGE_CODE == 'en' %}{{ t.name_en }}{% else %}{{ t.name_uz }}{% endif %}
+                                    </div>
                                 </td>
                                 <td><span class="badge bg-light text-primary border font-monospace">{{ t.code }}</span></td>
                                 <td>

@@ -2,11 +2,11 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 class ResidenceType(models.TextChoices):
-    URBAN = 'URBAN', _('Shahar (Urban)')
-    RURAL = 'RURAL', _('Qishloq (Rural)')
+    URBAN = 'URBAN', _('Shahar')
+    RURAL = 'RURAL', _('Qishloq')
 
 class Region(models.Model):
-    code = models.CharField(max_length=10, unique=True, verbose_name=_('Hudud kodi (ISO)'))
+    code = models.CharField(max_length=10, unique=True, verbose_name=_('Hudud kodi'))
     name_uz = models.CharField(max_length=100, verbose_name=_("Nomi (O'zbekcha)"))
     name_ru = models.CharField(max_length=100, verbose_name=_('Nomi (Ruscha)'))
     name_en = models.CharField(max_length=100, verbose_name=_('Nomi (Inglizcha)'))

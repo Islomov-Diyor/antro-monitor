@@ -25,17 +25,17 @@
                     <i class="bi bi-file-earmark-excel-fill"></i>
                 </div>
                 <div>
-                    <h5 class="fw-bold text-dark mb-0">{% trans "Multi-sheet Excel Ilmiy Eksporti (.xlsx)" %}</h5>
+                    <h5 class="fw-bold text-dark mb-0">{% trans "Ko'p varaqli ilmiy Excel eksporti (.xlsx)" %}</h5>
                     <span class="text-muted small">{% trans "openpyxl kutubxonasi orqali shakllantiriladi" %}</span>
                 </div>
             </div>
             <p class="text-secondary small mb-3">
-                {% trans "Ushbu eksport quyidagi 3 ta alohida varaqni (sheet) o'z ichiga oladi:" %}
+                {% trans "Ushbu eksport quyidagi 3 ta alohida varaqni o'z ichiga oladi:" %}
             </p>
             <ul class="small text-muted mb-4">
-                <li><strong>{% trans "1-varaq (Ishtirokchilar va Tashriflar):" %}</strong> {% trans "ID, jins, tug'ilgan sana, hudud, tuman, maktab, aniq oylardagi yosh." %}</li>
-                <li><strong>{% trans "2-varaq (O'lchovlar va Z-score):" %}</strong> {% trans "Bo'y, vazn, BMI, WHO 2007 Z-score, persentillar, WHtR, o'tirish bo'yi." %}</li>
-                <li><strong>{% trans "3-varaq (Metama'lumotlar):" %}</strong> {% trans "Tadqiqot maqsadi, algoritm versiyasi, sanalar va mas'ul tadqiqotchi." %}</li>
+                <li><strong>{% trans "1-varaq (Ishtirokchilar va tashriflar):" %}</strong> {% trans "ID, jins, tug'ilgan sana, hudud, tuman, maktab, aniq oylardagi yosh." %}</li>
+                <li><strong>{% trans "2-varaq (O'lchovlar va Z-ko'rsatkichlar):" %}</strong> {% trans "Bo'y, vazn, TVI, JSST 2007 Z-ko'rsatkichlari, persentillar, bel/bo'y nisbati." %}</li>
+                <li><strong>{% trans "3-varaq (Tizim metama'lumotlari):" %}</strong> {% trans "Tadqiqot maqsadi, algoritm versiyasi, sanalar va mas'ul tadqiqotchi." %}</li>
             </ul>
 
             <form method="get" action="{% url 'reports:export_excel' %}" class="mt-auto">

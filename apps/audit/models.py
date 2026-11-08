@@ -3,11 +3,11 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 class AuditAction(models.TextChoices):
-    CREATE = 'CREATE', _('Yaratish (Create)')
-    UPDATE = 'UPDATE', _('O\'zgartirish (Update)')
-    DELETE = 'DELETE', _('O\'chirish (Delete)')
-    LOGIN = 'LOGIN', _('Tizimga kirish (Login)')
-    EXPORT = 'EXPORT', _('Ma\'lumotlarni eksport qilish (Export)')
+    CREATE = 'CREATE', _('Yaratish')
+    UPDATE = 'UPDATE', _('O\'zgartirish')
+    DELETE = 'DELETE', _('O\'chirish')
+    LOGIN = 'LOGIN', _('Tizimga kirish')
+    EXPORT = 'EXPORT', _('Eksport qilish')
 
 class AuditLog(models.Model):
     user = models.ForeignKey(

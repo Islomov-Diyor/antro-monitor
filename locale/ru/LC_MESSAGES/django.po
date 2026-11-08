@@ -81,3 +81,82 @@ msgstr "Девочки"
 msgid "Eksport"
 msgstr "Экспорт"
 
+msgid "Somatometrik monitoring"
+msgstr "Соматометрический мониторинг"
+
+msgid "Ilmiy tizim"
+msgstr "Научная система"
+
+msgid "Yopiq ilmiy platforma"
+msgstr "Закрытая научная платформа"
+
+msgid "Foydalanuvchi nomi:"
+msgstr "Имя пользователя:"
+
+msgid "Maxfiy parol:"
+msgstr "Пароль:"
+
+msgid "Tizim faqat tasdiqlangan ilmiy xodimlar va tadqiqotchilar uchun mo'ljallangan. Kirish ma'lumotlarini olish uchun mas'ul administratorga murojaat qiling."
+msgstr "Система предназначена исключительно для авторизованных научных сотрудников и исследователей. Для получения доступа обратитесь к администратору."
+
+msgid "SOMATOMETRIK MONITORING PLATFORMASI"
+msgstr "ПЛАТФОРМА СОМАТОМЕТРИЧЕСКОГО МОНИТОРИНГА"
+
+msgid "SOMATOMETRIK MONITORING VA BAHOLASH"
+msgstr "СОМАТОМЕТРИЧЕСКИЙ МОНИТОРИНГ И ОЦЕНКА"
+
+msgid "Anonimlashtirilgan kodlar"
+msgstr "Анонимизированные коды"
+
+msgid "O'g'il bola"
+msgstr "Мальчик"
+
+msgid "Qiz bola"
+msgstr "Девочка"
+
+msgid "Bosh administrator"
+msgstr "Главный администратор"
+
+msgid "Ilmiy rahbar"
+msgstr "Научный руководитель"
+
+msgid "Tadqiqotchi"
+msgstr "Исследователь"
+
+msgid "Hududiy operator"
+msgstr "Региональный оператор"
+
+msgid "Biostatistik"
+msgstr "Биостатистик"
+
+msgid "Kutilmoqda"
+msgstr "Ожидается"
+
+msgid "Tasdiqlangan"
+msgstr "Подтверждено"
+
+msgid "Bekor qilingan"
+msgstr "Отозвано"
+
+msgid "Kesimli tadqiqot"
+msgstr "Одномоментное исследование"
+
+msgid "Dinamik tadqiqot"
+msgstr "Лонгитюдное исследование"
+
+msgid "Aralash tadqiqot"
+msgstr "Смешанное исследование"
+
+msgid "Shahar"
+msgstr "Город"
+
+msgid "Qishloq"
+msgstr "Село"
+
+msgid "Shahar joylari"
+msgstr "Городская местность"
+
+msgid "Qishloq joylari"
+msgstr "Сельская местность"
+
+

@@ -9,16 +9,16 @@ from apps.geography.models import Region
 from apps.measurements.models import MeasurementType
 
 INDICATOR_OPTIONS = [
-    ('HEIGHT_STANDING', "Bo'y uzunligi (Standing Height, cm)"),
-    ('WEIGHT', "Tana vazni (Body Weight, kg)"),
-    ('BMI', "Tana vazni indeksi (BMI, kg/m²)"),
-    ('HEIGHT_FOR_AGE_Z', "Bo'y Z-score (WHO 2007 HFA-Z)"),
-    ('BMI_FOR_AGE_Z', "TVI Z-score (WHO 2007 BFA-Z)"),
-    ('WAIST_CIRC', "Bel aylanasi (Waist circumference, cm)"),
-    ('WAIST_HEIGHT_RATIO', "Bel / Bo'y nisbati (WHtR)"),
-    ('SUM_OF_SKINFOLDS', "Teri-yog' burmalari yig'indisi (Sum of skinfolds, mm)"),
-    ('HEIGHT_SITTING', "O'tirgan holdagi bo'y (Sitting height, cm)"),
-    ('LEG_LENGTH', "Oyoq uzunligi (Leg length, cm)"),
+    ('HEIGHT_STANDING', _("Bo'y uzunligi (sm)")),
+    ('WEIGHT', _("Tana vazni (kg)")),
+    ('BMI', _("Tana vazni indeksi - TVI (kg/m²)")),
+    ('HEIGHT_FOR_AGE_Z', _("Bo'y uzunligi Z-ko'rsatkichi (JSST 2007)")),
+    ('BMI_FOR_AGE_Z', _("TVI Z-ko'rsatkichi (JSST 2007)")),
+    ('WAIST_CIRC', _("Bel aylanasi (sm)")),
+    ('WAIST_HEIGHT_RATIO', _("Bel va bo'y nisbati")),
+    ('SUM_OF_SKINFOLDS', _("Teri-yog' burmalari yig'indisi (mm)")),
+    ('HEIGHT_SITTING', _("O'tirgan holdagi bo'y uzunligi (sm)")),
+    ('LEG_LENGTH', _("Oyoq uzunligi (sm)")),
 ]
 
 @login_required
@@ -93,13 +93,13 @@ def cross_sectional_view(request):
             males = df[df['sex'] == 'M']['value']
             females = df[df['sex'] == 'F']['value']
             hypothesis_result = BiostatisticsEngine.compare_two_groups(
-                males, females, label1="O'g'il bolalar (Boys)", label2="Qiz bolalar (Girls)"
+                males, females, label1=_("O'g'il bolalar"), label2=_("Qiz bolalar")
             )
         elif comparison == 'residence':
             urban = df[df['residence_type'] == 'URBAN']['value']
             rural = df[df['residence_type'] == 'RURAL']['value']
             hypothesis_result = BiostatisticsEngine.compare_two_groups(
-                urban, rural, label1="Shahar (Urban)", label2="Qishloq (Rural)"
+                urban, rural, label1=_("Shahar joylari"), label2=_("Qishloq joylari")
             )
         elif comparison == 'region':
             reg_dict = {reg_name: reg_df['value'] for reg_name, reg_df in df.groupby('region_name')}

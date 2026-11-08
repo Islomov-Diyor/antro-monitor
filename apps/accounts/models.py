@@ -3,11 +3,11 @@ from django.contrib.auth.models import AbstractUser
 from django.utils.translation import gettext_lazy as _
 
 class UserRole(models.TextChoices):
-    SUPER_ADMIN = 'SUPER_ADMIN', _('Super Admin')
-    SCIENTIFIC_SUPERVISOR = 'SCIENTIFIC_SUPERVISOR', _('Scientific Supervisor')
-    RESEARCHER = 'RESEARCHER', _('Researcher')
-    REGIONAL_OPERATOR = 'REGIONAL_OPERATOR', _('Regional Operator')
-    STATISTICIAN = 'STATISTICIAN', _('Statistician')
+    SUPER_ADMIN = 'SUPER_ADMIN', _('Bosh administrator')
+    SCIENTIFIC_SUPERVISOR = 'SCIENTIFIC_SUPERVISOR', _('Ilmiy rahbar')
+    RESEARCHER = 'RESEARCHER', _('Tadqiqotchi')
+    REGIONAL_OPERATOR = 'REGIONAL_OPERATOR', _('Hududiy operator')
+    STATISTICIAN = 'STATISTICIAN', _('Biostatistik mutaxassis')
 
 class User(AbstractUser):
     role = models.CharField(

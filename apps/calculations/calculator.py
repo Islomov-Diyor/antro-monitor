@@ -55,7 +55,7 @@ class ScientificCalculationService:
             bmi = weight / (height_m * height_m)
             results_to_save.append({
                 'indicator_code': 'BMI',
-                'indicator_name': "Tana vazni indeksi (BMI)",
+                'indicator_name': "Tana vazni indeksi",
                 'value': Decimal(str(round(bmi, 2))),
                 'unit': 'kg/m²',
                 'z_score': None,
@@ -83,7 +83,7 @@ class ScientificCalculationService:
                 class_hfa = classify_height_for_age(z_hfa)
                 results_to_save.append({
                     'indicator_code': 'HEIGHT_FOR_AGE_Z',
-                    'indicator_name': "Bo'y uzunligi / Yosh (WHO 2007 Z-score)",
+                    'indicator_name': "Bo'y uzunligi Z-ko'rsatkichi",
                     'value': Decimal(str(round(height, 2))),
                     'unit': 'cm',
                     'z_score': Decimal(str(round(z_hfa, 3))),
@@ -111,7 +111,7 @@ class ScientificCalculationService:
                 class_bfa = classify_bmi_for_age(z_bfa)
                 results_to_save.append({
                     'indicator_code': 'BMI_FOR_AGE_Z',
-                    'indicator_name': "TVI / Yosh (WHO 2007 BMI-for-age Z-score)",
+                    'indicator_name': "TVI Z-ko'rsatkichi",
                     'value': Decimal(str(round(bmi, 2))),
                     'unit': 'kg/m²',
                     'z_score': Decimal(str(round(z_bfa, 3))),
@@ -124,12 +124,12 @@ class ScientificCalculationService:
             whtr = waist / height
             results_to_save.append({
                 'indicator_code': 'WAIST_HEIGHT_RATIO',
-                'indicator_name': "Bel aylanasi / Bo'y nisbati (WHtR)",
+                'indicator_name': "Bel aylanasi va bo'y nisbati",
                 'value': Decimal(str(round(whtr, 3))),
                 'unit': 'indeks',
                 'z_score': None,
                 'percentile': None,
-                'classification': 'Me\'yor' if whtr <= 0.5 else 'Kardiovaskulyar xavf (WHtR > 0.5)',
+                'classification': 'Me\'yor' if whtr <= 0.5 else 'Kardiovaskulyar xavf',
             })
 
         # 5. Sitting Height Ratio

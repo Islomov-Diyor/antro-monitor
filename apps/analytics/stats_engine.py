@@ -294,7 +294,7 @@ class BiostatisticsEngine:
                 ci = model.conf_int().loc[name]
                 coefs.append({
                     'variable': name,
-                    'label': "Intercept (&beta;0)" if 'Intercept' in name else ("Yosh (yiliga ta'siri)" if 'age' in name else ("Jins: Qiz bola (M nisbatan)" if 'sex' in name else "Hudud: Qishloq (Shahar nisbatan)")),
+                    'label': "Boshlang'ich koeffitsiyent (&beta;0)" if 'Intercept' in name else ("Yosh bo'yicha yillik o'zgarish" if 'age' in name else ("Jins ta'siri (Qiz bolalar)" if 'sex' in name else "Hudud ta'siri (Qishloq)")),
                     'coefficient': round(float(coef), 3),
                     'std_err': round(float(model.bse[name]), 3),
                     't_stat': round(float(model.tvalues[name]), 3),
@@ -355,7 +355,7 @@ class BiostatisticsEngine:
                 p_val = model.pvalues.get(name, 1.0)
                 fe_params.append({
                     'param': name,
-                    'label': "Boshlang'ich daraja (&beta;0)" if 'Intercept' in name else ("Yillik o'sish sur'ati (&beta;1 cm/yil yoki kg/m²/yil)" if 'age' in name else "Jins ta'siri (Qiz bolalar vs O'g'il bolalar)"),
+                    'label': "Boshlang'ich daraja (&beta;0)" if 'Intercept' in name else ("Yillik o'sish sur'ati (&beta;1)" if 'age' in name else "Jins ta'siri (Qiz bolalar)"),
                     'estimate': round(float(val), 3),
                     'std_err': round(float(model.bse.get(name, 0.0)), 3),
                     'z_stat': round(float(model.tvalues.get(name, 0.0)), 3),

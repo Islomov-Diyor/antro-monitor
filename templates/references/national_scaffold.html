@@ -13,11 +13,11 @@
                 <li class="breadcrumb-item active">{% trans "Milliy me'yorlar skaffoldi" %}</li>
             </ol>
         </nav>
-        <h3 class="fw-bold mb-0">{% trans "O'zbekiston Milliy Me'yoriy Egri Chiziqlari (Skaffold)" %}</h3>
+        <h3 class="fw-bold mb-0">{% trans "O'zbekiston milliy me'yoriy egri chiziqlari modeli" %}</h3>
     </div>
     <div>
         <span class="badge bg-warning text-dark px-3 py-2 border border-warning">
-            <i class="bi bi-cone-striped me-1"></i> {% trans "Ilmiy skaffold bosqichi" %}
+            <i class="bi bi-gear-wide-connected me-1"></i> {% trans "Dastlabki model bosqichi" %}
         </span>
     </div>
 </div>
@@ -59,7 +59,7 @@
             <div class="col-md-3">
                 <label class="form-label small fw-semibold text-muted">{% trans "Hudud qamrovi:" %}</label>
                 <select name="region" class="form-select form-select-sm">
-                    <option value="">-- {% trans "Barcha viloyatlar (Milliy miqyos)" %} --</option>
+                    <option value="">-- {% trans "Barcha viloyatlar (Respublika miqyosida)" %} --</option>
                     {% for r in regions %}
                         <option value="{{ r.id }}" {% if selected_region == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name_uz }}</option>
                     {% endfor %}

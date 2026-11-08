@@ -209,7 +209,7 @@ def generate_participant_pdf(participant: Participant) -> io.BytesIO:
     story.append(HRFlowable(width="100%", thickness=0.8, color=colors.HexColor('#CBD5E1'), spaceAfter=8))
     story.append(Paragraph(
         "ESLATMA: Ushbu antropometrik hisobot Jahon Sog'liqni Saqlash Tashkiloti (WHO 2007) me'yoriy "
-        "ko'rsatkichlari asosida ilmiy-tadqiqot (PhD Biology) doirasida hisoblangan. "
+        "ko'rsatkichlari asosida ilmiy-tadqiqot monitoringi doirasida hisoblangan. "
         "Natijalar o'quvchining jismoniy rivojlanish darajasini baholash uchun xizmat qiladi va yakuniy klinik tashxis hisoblanmaydi.",
         disclaimer_style
     ))

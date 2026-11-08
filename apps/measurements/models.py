@@ -6,10 +6,10 @@ from django.conf import settings
 from apps.participants.models import StudyVisit
 
 class MeasurementCategory(models.TextChoices):
-    BODY_SIZE = 'BODY_SIZE', _("Tana o'lchamlari (Body Size)")
-    CIRCUMFERENCE = 'CIRCUMFERENCE', _('Aylanalar (Circumference)')
-    SKINFOLD = 'SKINFOLD', _('Teri-yog\' burmalari (Skinfold)')
-    DERIVED = 'DERIVED', _('Hisoblangan ko\'rsatkichlar (Derived)')
+    BODY_SIZE = 'BODY_SIZE', _("Tana o'lchamlari")
+    CIRCUMFERENCE = 'CIRCUMFERENCE', _('Aylanalar')
+    SKINFOLD = 'SKINFOLD', _('Teri-yog\' burmalari')
+    DERIVED = 'DERIVED', _('Hisoblangan ko\'rsatkichlar')
 
 class MeasurementType(models.Model):
     code = models.CharField(max_length=50, unique=True, verbose_name=_('Texnik kod (o\'zgarmas)'))
@@ -28,7 +28,7 @@ class MeasurementType(models.Model):
         max_digits=5,
         decimal_places=2,
         default=Decimal('0.5'),
-        verbose_name=_('Maksimal ruxsat etilgan farq (QC tolerance)')
+        verbose_name=_('Maksimal ruxsat etilgan farq')
     )
     min_plausible_value = models.DecimalField(
         max_digits=6,
@@ -71,9 +71,9 @@ class Instrument(models.Model):
         return f"{self.name} ({self.serial_number or 'No SN'})"
 
 class QualityStatus(models.TextChoices):
-    VALID = 'VALID', _('Qoniqarli (Valid)')
-    REPLICATE_MISMATCH = 'REPLICATE_MISMATCH', _('Takror o\'lchovlar farqi yuqori (Mismatch)')
-    OUT_OF_RANGE_SUSPICIOUS = 'OUT_OF_RANGE_SUSPICIOUS', _('Shubhali qiymat (Out of plausible range)')
+    VALID = 'VALID', _('Qoniqarli')
+    REPLICATE_MISMATCH = 'REPLICATE_MISMATCH', _('Takror o\'lchovlar farqi yuqori')
+    OUT_OF_RANGE_SUSPICIOUS = 'OUT_OF_RANGE_SUSPICIOUS', _('Shubhali qiymat')
 
 class AnthropometricValue(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

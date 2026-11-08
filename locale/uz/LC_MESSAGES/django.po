@@ -69,3 +69,82 @@ msgstr "Tizimga kirish"
 msgid "Tizimdan chiqish"
 msgstr "Tizimdan chiqish"
 
+msgid "Somatometrik monitoring"
+msgstr "Somatometrik monitoring"
+
+msgid "Ilmiy tizim"
+msgstr "Ilmiy tizim"
+
+msgid "Yopiq ilmiy platforma"
+msgstr "Yopiq ilmiy platforma"
+
+msgid "Foydalanuvchi nomi:"
+msgstr "Foydalanuvchi nomi:"
+
+msgid "Maxfiy parol:"
+msgstr "Maxfiy parol:"
+
+msgid "Tizim faqat tasdiqlangan ilmiy xodimlar va tadqiqotchilar uchun mo'ljallangan. Kirish ma'lumotlarini olish uchun mas'ul administratorga murojaat qiling."
+msgstr "Tizim faqat tasdiqlangan ilmiy xodimlar va tadqiqotchilar uchun mo'ljallangan. Kirish ma'lumotlarini olish uchun mas'ul administratorga murojaat qiling."
+
+msgid "SOMATOMETRIK MONITORING PLATFORMASI"
+msgstr "SOMATOMETRIK MONITORING PLATFORMASI"
+
+msgid "SOMATOMETRIK MONITORING VA BAHOLASH"
+msgstr "SOMATOMETRIK MONITORING VA BAHOLASH"
+
+msgid "Anonimlashtirilgan kodlar"
+msgstr "Anonimlashtirilgan kodlar"
+
+msgid "O'g'il bola"
+msgstr "O'g'il bola"
+
+msgid "Qiz bola"
+msgstr "Qiz bola"
+
+msgid "Bosh administrator"
+msgstr "Bosh administrator"
+
+msgid "Ilmiy rahbar"
+msgstr "Ilmiy rahbar"
+
+msgid "Tadqiqotchi"
+msgstr "Tadqiqotchi"
+
+msgid "Hududiy operator"
+msgstr "Hududiy operator"
+
+msgid "Biostatistik"
+msgstr "Biostatistik"
+
+msgid "Kutilmoqda"
+msgstr "Kutilmoqda"
+
+msgid "Tasdiqlangan"
+msgstr "Tasdiqlangan"
+
+msgid "Bekor qilingan"
+msgstr "Bekor qilingan"
+
+msgid "Kesimli tadqiqot"
+msgstr "Kesimli tadqiqot"
+
+msgid "Dinamik tadqiqot"
+msgstr "Dinamik tadqiqot"
+
+msgid "Aralash tadqiqot"
+msgstr "Aralash tadqiqot"
+
+msgid "Shahar"
+msgstr "Shahar"
+
+msgid "Qishloq"
+msgstr "Qishloq"
+
+msgid "Shahar joylari"
+msgstr "Shahar joylari"
+
+msgid "Qishloq joylari"
+msgstr "Qishloq joylari"
+
+

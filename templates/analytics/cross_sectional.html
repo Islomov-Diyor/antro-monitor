@@ -169,12 +169,12 @@
                 <tr>
                     <th class="ps-4">{% trans "Guruh" %}</th>
                     <th>N</th>
-                    <th>{% trans "O'rtacha (Mean &plusmn; SD)" %}</th>
-                    <th>{% trans "Standart xato (SE)" %}</th>
+                    <th>{% trans "O'rtacha qiymat" %}</th>
+                    <th>{% trans "Standart xatolik" %}</th>
                     <th>{% trans "Mediana [IQR]" %}</th>
                     <th>Min &mdash; Max</th>
-                    <th>{% trans "95% Ishonchlilik oralig'i (95% CI)" %}</th>
-                    <th class="pe-4">{% trans "Shapiro-Wilk (Normallik)" %}</th>
+                    <th>{% trans "95% Ishonchlilik oralig'i" %}</th>
+                    <th class="pe-4">{% trans "Shapiro-Uilk normallik testi" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -242,9 +242,9 @@
         <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
             <div>
                 <h5 class="fw-bold mb-0 text-dark">
-                    <i class="bi bi-calculator text-primary me-2"></i>{% trans "Ko'p o'zgaruvchili chiziqli regressiya modeli (OLS)" %}
+                    <i class="bi bi-calculator text-primary me-2"></i>{% trans "Ko'p o'zgaruvchili chiziqli regressiya modeli" %}
                 </h5>
-                <span class="text-muted small">{% trans "Y = &beta;0 + &beta;1(Yosh) + &beta;2(Jins) + &beta;3(Shahar/Qishloq)" %}</span>
+                <span class="text-muted small">{% trans "Y = &beta;0 + &beta;1(Yosh) + &beta;2(Jins) + &beta;3(Hudud)" %}</span>
             </div>
             <div>
                 <span class="badge bg-light text-dark border px-3 py-2 font-monospace">
@@ -256,9 +256,9 @@
             <table class="table table-hover table-scientific align-middle mb-0">
                 <thead>
                     <tr>
-                        <th class="ps-4">{% trans "Mustaqil o'zgaruvchi" %}</th>
+                        <th class="ps-4">{% trans "Mustaqil omil" %}</th>
                         <th>{% trans "Regressiya koeffitsiyenti (&beta;)" %}</th>
-                        <th>{% trans "Standart xato (SE)" %}</th>
+                        <th>{% trans "Standart xatolik" %}</th>
                         <th>{% trans "t-statistika" %}</th>
                         <th>{% trans "p-qiymat" %}</th>
                         <th>{% trans "95% Ishonchlilik oralig'i (&beta;)" %}</th>
@@ -307,14 +307,14 @@
                 <div class="card-body p-4">
                     <div class="row text-center mb-3">
                         <div class="col-6 border-end">
-                            <div class="text-muted small">Pirson (Pearson r)</div>
+                            <div class="text-muted small">{% trans "Pirson koeffitsiyenti" %} (r)</div>
                             <h3 class="fw-bold text-primary mb-0">{{ correlation_result.pearson_r }}</h3>
                             <span class="badge {% if correlation_result.pearson_sig %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-muted{% endif %} mt-1">
                                 p = {{ correlation_result.pearson_p }}
                             </span>
                         </div>
                         <div class="col-6">
-                            <div class="text-muted small">Spirmen (Spearman &rho;)</div>
+                            <div class="text-muted small">{% trans "Spirmen koeffitsiyenti" %} (&rho;)</div>
                             <h3 class="fw-bold text-info mb-0">{{ correlation_result.spearman_rho }}</h3>
                             <span class="badge {% if correlation_result.spearman_sig %}bg-success-subtle text-success{% else %}bg-secondary-subtle text-muted{% endif %} mt-1">
                                 p = {{ correlation_result.spearman_p }}

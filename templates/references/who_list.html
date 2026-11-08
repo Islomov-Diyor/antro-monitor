@@ -36,8 +36,8 @@
             <div class="col-md-4">
                 <label class="form-label small fw-semibold text-muted mb-1">{% trans "Jinsi:" %}</label>
                 <select name="sex" class="form-select form-select-sm" onchange="this.form.submit()">
-                    <option value="M" {% if selected_sex == 'M' %}selected{% endif %}>{% trans "O'g'il bolalar (Boys)" %}</option>
-                    <option value="F" {% if selected_sex == 'F' %}selected{% endif %}>{% trans "Qiz bolalar (Girls)" %}</option>
+                    <option value="M" {% if selected_sex == 'M' %}selected{% endif %}>{% trans "O'g'il bolalar" %}</option>
+                    <option value="F" {% if selected_sex == 'F' %}selected{% endif %}>{% trans "Qiz bolalar" %}</option>
                 </select>
             </div>
             <div class="col-md-3 text-md-end mt-4">
@@ -54,9 +54,9 @@
     <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
         <h6 class="fw-bold mb-0 text-dark">
             <i class="bi bi-table text-primary me-2"></i>
-            {{ selected_indicator }} &mdash; {% if selected_sex == 'M' %}{% trans "O'g'il bolalar" %}{% else %}{% trans "Qiz bolalar" %}{% endif %} (WHO 2007)
+            {{ selected_indicator }} &mdash; {% if selected_sex == 'M' %}{% trans "O'g'il bolalar" %}{% else %}{% trans "Qiz bolalar" %}{% endif %} (JSST 2007)
         </h6>
-        <span class="small text-muted font-monospace">L (Skewness), M (Median), S (Coeff of Variation)</span>
+        <span class="small text-muted font-monospace">L ({% trans "Asimmetriya" %}), M ({% trans "Mediana" %}), S ({% trans "Variatsiya" %})</span>
     </div>
     <div class="table-responsive">
         <table class="table table-hover table-scientific align-middle mb-0">

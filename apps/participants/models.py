@@ -5,22 +5,22 @@ from django.utils.translation import gettext_lazy as _
 from apps.geography.models import School
 
 class SexChoices(models.TextChoices):
-    MALE = 'M', _("O'g'il bola (Male)")
-    FEMALE = 'F', _('Qiz bola (Female)')
+    MALE = 'M', _("O'g'il bola")
+    FEMALE = 'F', _('Qiz bola')
 
 class ConsentStatus(models.TextChoices):
-    PENDING = 'PENDING', _('Kutilmoqda (Pending)')
-    CONFIRMED = 'CONFIRMED', _('Tasdiqlangan (Confirmed)')
-    REVOKED = 'REVOKED', _('Bekor qilingan (Revoked)')
+    PENDING = 'PENDING', _('Kutilmoqda')
+    CONFIRMED = 'CONFIRMED', _('Tasdiqlangan')
+    REVOKED = 'REVOKED', _('Bekor qilingan')
 
 class StudyType(models.TextChoices):
-    CROSS_SECTIONAL = 'CROSS_SECTIONAL', _("Kesimli tadqiqot (Cross-sectional)")
-    LONGITUDINAL = 'LONGITUDINAL', _("Dinamik tadqiqot (Longitudinal)")
-    BOTH = 'BOTH', _("Aralash (Both)")
+    CROSS_SECTIONAL = 'CROSS_SECTIONAL', _("Kesimli tadqiqot")
+    LONGITUDINAL = 'LONGITUDINAL', _("Dinamik tadqiqot")
+    BOTH = 'BOTH', _("Aralash tadqiqot")
 
 class Participant(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    study_code = models.CharField(max_length=20, unique=True, verbose_name=_('Tadqiqot kodi (AM-XXXXXX)'))
+    study_code = models.CharField(max_length=20, unique=True, verbose_name=_('Tadqiqot kodi'))
     sex = models.CharField(max_length=1, choices=SexChoices.choices, verbose_name=_('Jinsi'))
     birth_date = models.DateField(verbose_name=_("Tug'ilgan sanasi"))
     school = models.ForeignKey(School, on_delete=models.PROTECT, related_name='participants', verbose_name=_('Maktab'))
@@ -94,9 +94,9 @@ class StudyVisit(models.Model):
 
 
 class PhysicalActivityLevel(models.TextChoices):
-    LOW = 'LOW', _('Kam harakat (<3 soat/hafta)')
-    MODERATE = 'MODERATE', _("O'rtacha faol (3-6 soat/hafta)")
-    HIGH = 'HIGH', _('Yuqori faol (>6 soat/hafta, sport seksiyalari)')
+    LOW = 'LOW', _('Kam harakatlanuvchi')
+    MODERATE = 'MODERATE', _("O'rtacha faol")
+    HIGH = 'HIGH', _('Yuqori faol')
 
 
 class AdditionalResearchData(models.Model):

@@ -42,9 +42,9 @@
                         <div class="d-flex align-items-center gap-2">
                             <h3 class="fw-bold mb-0 font-monospace text-dark">{{ participant.study_code }}</h3>
                             {% if participant.sex == 'M' %}
-                                <span class="badge bg-primary-subtle text-primary border">{% trans "O'g'il bola (Male)" %}</span>
+                                <span class="badge bg-primary-subtle text-primary border">{% trans "O'g'il bola" %}</span>
                             {% else %}
-                                <span class="badge bg-danger-subtle text-danger border">{% trans "Qiz bola (Female)" %}</span>
+                                <span class="badge bg-danger-subtle text-danger border">{% trans "Qiz bola" %}</span>
                             {% endif %}
                             {% if participant.consent_status == 'CONFIRMED' %}
                                 <span class="badge qc-badge-valid"><i class="bi bi-shield-check"></i> {% trans "Rozilik tasdiqlangan" %}</span>
@@ -71,7 +71,7 @@
             <!-- Super Admin Restricted PII Box -->
             <div class="alert alert-warning border border-warning mt-3 mb-0 py-2 px-3 small rounded-3">
                 <i class="bi bi-shield-lock-fill me-1"></i>
-                <strong>{% trans "PII (Super Admin uchun maxsus):" %}</strong>
+                <strong>{% trans "Shaxsiy ma'lumotlar (Bosh administrator):" %}</strong>
                 {% trans "Ismi-sharifi:" %} <strong>{{ participant.identity.first_name }} {{ participant.identity.last_name }}</strong> | 
                 {% trans "Ota-ona telefoni:" %} <strong>{{ participant.identity.contact_phone|default:"Kiritilmagan" }}</strong>
             </div>
@@ -94,12 +94,12 @@
                     <th class="ps-4">{% trans "Tashrif #" %}</th>
                     <th>{% trans "Sana" %}</th>
                     <th>{% trans "Yosh (oyda)" %}</th>
-                    <th>{% trans "Bo'y (cm)" %}</th>
+                    <th>{% trans "Bo'y (sm)" %}</th>
                     <th>{% trans "Vazn (kg)" %}</th>
-                    <th>{% trans "TVI (BMI)" %}</th>
-                    <th>{% trans "Bo'y Z-score (WHO)" %}</th>
-                    <th>{% trans "TVI Z-score (WHO)" %}</th>
-                    <th>{% trans "Bel/Bo'y (WHtR)" %}</th>
+                    <th>{% trans "TVI" %}</th>
+                    <th>{% trans "Bo'y Z-ko'rsatkichi" %}</th>
+                    <th>{% trans "TVI Z-ko'rsatkichi" %}</th>
+                    <th>{% trans "Bel va bo'y nisbati" %}</th>
                     <th class="text-end pe-4">{% trans "Amallar" %}</th>
                 </tr>
             </thead>
@@ -203,7 +203,7 @@
             <div class="card-header bg-white py-3 px-4">
                 <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
                     <i class="bi bi-graph-up text-success"></i>
-                    <span>{% trans "TVI (BMI) dinamikasi (WHO 2007)" %}</span>
+                    <span>{% trans "TVI dinamikasi (JSST 2007)" %}</span>
                 </h6>
                 <span class="text-muted small">{% trans "P3, P15, P50 (Mediana), P85, P97 persentillar bilan" %}</span>
             </div>

@@ -3,19 +3,19 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 class IndicatorChoices(models.TextChoices):
-    HEIGHT_FOR_AGE = 'HEIGHT_FOR_AGE', _('Bo\'y uzunligi / Yosh (Height-for-age)')
-    BMI_FOR_AGE = 'BMI_FOR_AGE', _('Tana vazni indeksi / Yosh (BMI-for-age)')
-    WEIGHT_FOR_AGE = 'WEIGHT_FOR_AGE', _('Tana vazni / Yosh (Weight-for-age, <10 yosh)')
+    HEIGHT_FOR_AGE = 'HEIGHT_FOR_AGE', _("Bo'y uzunligi (yoshga nisbatan)")
+    BMI_FOR_AGE = 'BMI_FOR_AGE', _("Tana vazni indeksi (yoshga nisbatan)")
+    WEIGHT_FOR_AGE = 'WEIGHT_FOR_AGE', _("Tana vazni (yoshga nisbatan)")
 
 class CurveModelType(models.TextChoices):
-    LMS = 'LMS', _('LMS (Cole & Green)')
-    GAMLSS = 'GAMLSS', _('GAMLSS')
-    QUANTILE_REGRESSION = 'QUANTILE_REGRESSION', _('Quantile Regression')
+    LMS = 'LMS', _('LMS (Cole & Green modeli)')
+    GAMLSS = 'GAMLSS', _('GAMLSS modeli')
+    QUANTILE_REGRESSION = 'QUANTILE_REGRESSION', _('Kvantil regressiya')
 
 class ApprovalStatus(models.TextChoices):
-    EXPERIMENTAL = 'EXPERIMENTAL', _('Dastlabki sinov (Experimental)')
-    PEER_REVIEW = 'PEER_REVIEW', _('Ekspert ko\'rigida (Peer-review)')
-    OFFICIAL = 'OFFICIAL', _('Rasmiy tasdiqlangan (Official)')
+    EXPERIMENTAL = 'EXPERIMENTAL', _('Dastlabki sinov')
+    PEER_REVIEW = 'PEER_REVIEW', _('Ekspert ko\'rigida')
+    OFFICIAL = 'OFFICIAL', _('Rasmiy tasdiqlangan')
 
 class WhoReferenceLms(models.Model):
     """

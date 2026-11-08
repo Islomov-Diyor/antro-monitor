@@ -69,37 +69,37 @@ def calculate_percentile_from_z(z: float) -> float:
 def classify_bmi_for_age(z: float) -> str:
     """
     Official WHO 2007 BMI-for-age classification (5-19 years):
-    - Z < -3: Severe thinness (O'ta ozg'inlik)
-    - -3 <= Z < -2: Thinness (Ozg'inlik)
-    - -2 <= Z <= +1: Normal (Me'yor)
-    - +1 < Z <= +2: Overweight (Ortiqcha vazn)
-    - Z > +2: Obesity (Semizlik)
+    - Z < -3: Severe thinness
+    - -3 <= Z < -2: Thinness
+    - -2 <= Z <= +1: Normal
+    - +1 < Z <= +2: Overweight
+    - Z > +2: Obesity
     """
     if z < -3.0:
-        return "O'ta ozg'inlik (Severe thinness)"
+        return "O'ta kuchli vazn tanqisligi"
     elif z < -2.0:
-        return "Ozg'inlik (Thinness)"
+        return "Vazn tanqisligi"
     elif z <= 1.0:
-        return "Me'yor (Normal)"
+        return "Me'yoriy vazn"
     elif z <= 2.0:
-        return "Ortiqcha vazn (Overweight)"
+        return "Ortiqcha vazn"
     else:
-        return "Semizlik (Obesity)"
+        return "Semizlik"
 
 def classify_height_for_age(z: float) -> str:
     """
     Official WHO 2007 Height-for-age classification (5-19 years):
-    - Z < -2: Stunting (Past bo'ylilik)
-    - -2 <= Z < -1: Mild stunting (O'rtacha past bo'y)
-    - -1 <= Z <= +2: Normal (Me'yor)
-    - Z > +2: Tall stature (Baland bo'ylilik)
+    - Z < -2: Stunting
+    - -2 <= Z < -1: Mild stunting
+    - -1 <= Z <= +2: Normal
+    - Z > +2: Tall stature
     """
     if z < -2.0:
-        return "Past bo'ylilik (Stunting)"
+        return "Past bo'ylilik"
     elif z < -1.0:
-        return "O'rtacha past bo'y (Mild shortness)"
+        return "O'rtacha past bo'y"
     elif z <= 2.0:
-        return "Me'yor (Normal)"
+        return "Me'yoriy bo'y"
     else:
-        return "Baland bo'ylilik (Tall stature)"
+        return "Baland bo'ylilik"
 

@@ -40,7 +40,7 @@ def test_individual_pdf_generation():
         unit='cm',
         z_score=Decimal('0.15'),
         percentile=Decimal('56.0'),
-        classification="Me'yor (Normal)"
+        classification="Me'yoriy bo'y"
     )
 
     pdf_buffer = generate_participant_pdf(participant)
