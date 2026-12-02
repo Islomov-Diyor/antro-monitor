@@ -8,8 +8,9 @@ Ushbu qo'llanma O'zbekiston maktab o'quvchilari antropometrik ko'rsatkichlarini 
 
 1. Brauzeringizda tizim manzilini oching (masalan, `http://localhost:8000`).
 2. Login va parolingizni kiriting:
-   - **Tadqiqotchi:** `researcher` / `Anthro123!`
-   - **Toshkent viloyati operatori:** `operator_tashkent` / `Anthro123!`
+   - **Tadqiqotchi:** `researcher`
+   - **Toshkent viloyati operatori:** `operator_tashkent`
+   - Parolni tizim administratoridan oling.
 3. **Eslatma:** Hududiy operatorlar faqat o'zlariga biriktirilgan viloyat maktablari va o'quvchilari ma'lumotlarini ko'rishlari va kiritishlari mumkin.
 
 ---

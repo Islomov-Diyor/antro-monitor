@@ -75,13 +75,15 @@
 
 ## 4. Role-Based Access Control (RBAC) & Test Accounts
 
-| Role | Username | Password | Scope & Permissions |
-| :--- | :--- | :--- | :--- |
-| **Super Admin** | `admin` | `Anthro123!` | Full system administration, protocol management, audit logs, and exclusive access to the restricted child identity table (PII). |
-| **Scientific Supervisor** | `supervisor` | `Anthro123!` | Read access to all regions, cross-sectional and longitudinal analytics, scientific exports. |
-| **Researcher** | `researcher` | `Anthro123!` | Participant registration, multi-replicate measurement recording, and visit assessments. |
-| **Regional Operator** | `operator_tashkent` | `Anthro123!` | Strictly scoped to participants and schools within their assigned administrative region (Tashkent). |
-| **Statistician** | `statistician` | `Anthro123!` | Cross-sectional and longitudinal modeling, hypothesis testing, and scientific reports. |
+Demo accounts are created by `python manage.py seed_demo_data`. Their password is taken from the `DEMO_USER_PASSWORD` environment variable (a random one is generated and printed if it is unset).
+
+| Role | Username | Scope & Permissions |
+| :--- | :--- | :--- |
+| **Super Admin** | `admin` | Full system administration, protocol management, audit logs, and exclusive access to the restricted child identity table (PII). |
+| **Scientific Supervisor** | `supervisor` | Read access to all regions, cross-sectional and longitudinal analytics, scientific exports. |
+| **Researcher** | `researcher` | Participant registration, multi-replicate measurement recording, and visit assessments. |
+| **Regional Operator** | `operator_tashkent` | Strictly scoped to participants and schools within their assigned administrative region (Tashkent). |
+| **Statistician** | `statistician` | Cross-sectional and longitudinal modeling, hypothesis testing, and scientific reports. |
 
 ---
 

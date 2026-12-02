@@ -2,6 +2,9 @@ from .base import *
 
 DEBUG = False
 
+# Production must never fall back to the development key
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+
 # Behind the hosting platform's HTTPS proxy
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 

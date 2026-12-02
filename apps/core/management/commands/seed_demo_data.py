@@ -1,4 +1,6 @@
+import os
 import random
+import secrets
 from datetime import date, timedelta
 from decimal import Decimal
 from django.core.management.base import BaseCommand
@@ -147,6 +149,11 @@ class Command(BaseCommand):
                     )
 
     def _seed_users(self):
+        password = os.getenv('DEMO_USER_PASSWORD')
+        if not password:
+            password = secrets.token_urlsafe(9)
+            self.stdout.write(self.style.WARNING(
+                f"DEMO_USER_PASSWORD o'rnatilmagan. Demo foydalanuvchilar uchun tasodifiy parol: {password}"))
         tashkent_reg = Region.objects.filter(code='UZ-TO').first()
         users_info = [
             ('admin', 'Super', 'Administrator', 'admin@anthro.uz', UserRole.SUPER_ADMIN, None, True),
@@ -170,7 +177,7 @@ class Command(BaseCommand):
                     'is_superuser': is_super,
                 }
             )
-            user.set_password('Anthro123!')
+            user.set_password(password)
             user.role = role
             user.assigned_region = reg
             user.save()

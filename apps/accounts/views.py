@@ -1,3 +1,4 @@
+import secrets
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -34,9 +35,10 @@ class UserCreateView(SuperAdminRequiredMixin, CreateView):
 
     def form_valid(self, form):
         user = form.save(commit=False)
-        user.set_password('Anthro123!')  # Default initial password
+        initial_password = secrets.token_urlsafe(9)  # Random one-time initial password
+        user.set_password(initial_password)
         user.save()
-        messages.success(self.request, _("Foydalanuvchi muvaffaqiyatli yaratildi. Boshlang'ich parol: Anthro123!"))
+        messages.success(self.request, _("Foydalanuvchi muvaffaqiyatli yaratildi. Boshlang'ich parol: %(password)s") % {'password': initial_password})
         return super().form_valid(form)
 
 class UserUpdateView(SuperAdminRequiredMixin, UpdateView):

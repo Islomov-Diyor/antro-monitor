@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: anthro_monitor_db
       POSTGRES_USER: anthro_user
-      POSTGRES_PASSWORD: anthro_secret_password
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -33,11 +33,12 @@ services:
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings.local
       - DJANGO_DEBUG=True
-      - DJANGO_SECRET_KEY=anthro-monitor-insecure-dev-key-change-in-production-12345
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY in .env}
       - DB_ENGINE=postgresql
       - DB_NAME=anthro_monitor_db
       - DB_USER=anthro_user
-      - DB_PASSWORD=anthro_secret_password
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DEMO_USER_PASSWORD=${DEMO_USER_PASSWORD:-}
       - DB_HOST=db
       - DB_PORT=5432
     depends_on:

@@ -13,3 +13,5 @@ services:
         value: ".onrender.com"
       - key: DB_ENGINE
         value: sqlite
+      - key: DEMO_USER_PASSWORD
+        sync: false
